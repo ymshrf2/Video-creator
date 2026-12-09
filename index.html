@@ -41,12 +41,12 @@
 
     .app-card {
       width: 100%;
-      max-width: 840px;
-      background: rgba(18, 16, 29, 0.94);
+      max-width: 860px;
+      background: rgba(18, 16, 29, 0.95);
       border: 1px solid rgba(132, 97, 229, 0.35);
       border-radius: 20px;
       padding: 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
 
     .header {
@@ -76,7 +76,8 @@
 
     .preview-box {
       width: 100%;
-      height: 245px;
+      min-height: 260px;
+      padding: 22px;
       border-radius: 16px;
       background-color: #09080f;
       background-image:
@@ -91,26 +92,23 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      overflow: auto;
       margin-bottom: 18px;
     }
 
     .stage {
       position: relative;
-      width: 100%;
-      max-width: 680px;
-      min-height: 146px;
-      padding: 14px 20px 34px 20px;
+      width: 640px;
+      min-height: 150px;
+      padding: 16px 22px 14px 22px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 10px;
       overflow: hidden;
-      border-radius: 16px;
-      transition: all 0.2s ease;
-    }
-
-    .stage.no-note {
-      padding-bottom: 14px;
+      border-radius: 18px;
+      transition: width 0.2s ease, min-height 0.2s ease, border-radius 0.2s ease;
     }
 
     .stage.bg-none {
@@ -118,11 +116,11 @@
     }
 
     .stage.bg-glass {
-      background: rgba(20, 18, 34, 0.55);
+      background: rgba(20, 18, 34, 0.62);
     }
 
     .stage.bg-dark {
-      background: linear-gradient(145deg, rgba(16, 15, 25, 0.96) 0%, rgba(44, 28, 78, 0.9) 100%);
+      background: linear-gradient(145deg, rgba(16, 15, 25, 0.96) 0%, rgba(44, 28, 78, 0.92) 100%);
     }
 
     .stage.frame-none {
@@ -131,25 +129,24 @@
     }
 
     .stage.frame-purple {
-      border: 2px solid rgba(196, 181, 253, 0.7);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(196, 181, 253, 0.72);
     }
 
     .stage.frame-glass {
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
     }
 
     .stage.frame-double {
       border: 2px solid rgba(196, 181, 253, 0.75);
-      outline: 2px solid rgba(132, 97, 229, 0.35);
+      outline: 2px solid rgba(132, 97, 229, 0.38);
       outline-offset: 4px;
     }
 
     .texts-area {
       position: relative;
       width: 100%;
-      height: 82px;
+      flex: 1;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -157,11 +154,12 @@
 
     .animated-text {
       position: absolute;
-      font-size: 30px;
+      width: 100%;
+      font-size: 28px;
       font-weight: 900;
       text-align: center;
       white-space: pre-line;
-      line-height: 1.25;
+      line-height: 1.35;
       padding: 2px 10px;
       -webkit-background-clip: text;
       background-clip: text;
@@ -197,38 +195,29 @@
       background-size: 260% 260%;
     }
 
-    .note-pill {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: inline-flex;
+    .note-footer {
+      width: 100%;
+      padding-top: 7px;
+      border-top: 1px solid rgba(196, 181, 253, 0.22);
+      display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 2px 11px;
-      border-radius: 999px;
-      background: rgba(14, 12, 24, 0.85);
-      border: 1px solid rgba(196, 181, 253, 0.45);
-      color: #e9d5ff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
+      color: #d8b4fe;
       line-height: 1.3;
-      white-space: nowrap;
-      max-width: 92%;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-align: center;
     }
 
-    .note-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--purple-light);
+    .note-footer::before {
+      content: "✦";
+      color: var(--purple-light);
+      font-size: 11px;
       flex-shrink: 0;
     }
 
-    .note-pill.empty {
+    .note-footer.empty {
       display: none;
     }
 
@@ -263,11 +252,11 @@
       }
       46% {
         opacity: 0;
-        transform: translateX(70px) scale(0.94);
+        transform: translateX(60px) scale(0.95);
       }
       92% {
         opacity: 0;
-        transform: translateX(-70px) scale(0.94);
+        transform: translateX(-60px) scale(0.95);
       }
       100% {
         opacity: 1;
@@ -278,7 +267,7 @@
     @keyframes slideWhite {
       0%, 42% {
         opacity: 0;
-        transform: translateX(-70px) scale(0.94);
+        transform: translateX(-60px) scale(0.95);
       }
       50%, 88% {
         opacity: 1;
@@ -286,13 +275,13 @@
       }
       96%, 100% {
         opacity: 0;
-        transform: translateX(70px) scale(0.94);
+        transform: translateX(60px) scale(0.95);
       }
     }
 
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -393,9 +382,6 @@
       .field.span-2 {
         grid-column: span 1;
       }
-      .animated-text {
-        font-size: 23px;
-      }
     }
   </style>
 </head>
@@ -403,16 +389,16 @@
   <div class="app-card">
     <div class="header">
       <h1>استوديو إنشاء الفيديوهات الصافية</h1>
-      <span class="badge">اختياري • متعدد الأسطر • ملاحظة سفلية مميزة</span>
+      <span class="badge">شكل تلقائي ذكي • تحكم بالمربع • بدون تمويه</span>
     </div>
 
     <div class="preview-box">
-      <div class="stage bg-glass frame-purple no-note" id="stageEl">
-        <div class="texts-area">
+      <div class="stage bg-dark frame-purple" id="stageEl">
+        <div class="texts-area" id="textsAreaEl">
           <div class="animated-text text-purple" id="purpleEl"></div>
           <div class="animated-text text-white" id="whiteEl"></div>
         </div>
-        <div class="note-pill empty" id="noteEl"></div>
+        <div class="note-footer empty" id="noteEl"></div>
       </div>
     </div>
 
@@ -428,16 +414,37 @@
       </div>
 
       <div class="field span-2">
-        <label for="noteTextInput">ملاحظة سفلية صغيرة ومميزة (اختياري — تظهر آخر شيء تحت)</label>
-        <input type="text" id="noteTextInput" placeholder="مثال: لكل 2$ أزيد 3د • فولو = 5ث • 10 عملات = 1د" />
+        <label for="noteTextInput">ملاحظة سفلية صغيرة ومميزة (اختياري — تظهر في أسفل المربع لحالها)</label>
+        <input type="text" id="noteTextInput" placeholder="مثال: لكل دولارين = دقيقتين • فولو = 5 ثواني" />
       </div>
 
       <div class="field">
-        <label for="bgStyleSelect">خلفية العنصر</label>
+        <label for="shapeModeSelect">شكل المربع</label>
+        <select id="shapeModeSelect">
+          <option value="smart" selected>تلقائي ذكي حسب الرسالة</option>
+          <option value="wide">عريض أفقي</option>
+          <option value="tall">طويل / عمودي مرتب</option>
+          <option value="square">مربع متوازن</option>
+          <option value="custom">مخصص يدوي</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="customWidthInput">عرض المربع (px)</label>
+        <input type="number" id="customWidthInput" value="640" min="260" max="1200" step="10" />
+      </div>
+
+      <div class="field">
+        <label for="customHeightInput">ارتفاع المربع (px)</label>
+        <input type="number" id="customHeightInput" value="170" min="110" max="900" step="10" />
+      </div>
+
+      <div class="field">
+        <label for="bgStyleSelect">خلفية المربع</label>
         <select id="bgStyleSelect">
           <option value="none">بدون خلفية (شفاف)</option>
-          <option value="glass" selected>شبه شفافة مرتبة</option>
-          <option value="dark">داكنة بنفسجية</option>
+          <option value="glass">شبه شفافة مرتبة</option>
+          <option value="dark" selected>داكنة بنفسجية</option>
         </select>
       </div>
 
@@ -474,20 +481,29 @@
 
   <script>
     const stageEl = document.getElementById("stageEl");
+    const textsAreaEl = document.getElementById("textsAreaEl");
     const purpleEl = document.getElementById("purpleEl");
     const whiteEl = document.getElementById("whiteEl");
     const noteEl = document.getElementById("noteEl");
+
     const purpleTextInput = document.getElementById("purpleTextInput");
     const whiteTextInput = document.getElementById("whiteTextInput");
     const noteTextInput = document.getElementById("noteTextInput");
+    const shapeModeSelect = document.getElementById("shapeModeSelect");
+    const customWidthInput = document.getElementById("customWidthInput");
+    const customHeightInput = document.getElementById("customHeightInput");
     const bgStyleSelect = document.getElementById("bgStyleSelect");
     const frameStyleSelect = document.getElementById("frameStyleSelect");
     const purpleColorInput = document.getElementById("purpleColorInput");
     const durationInput = document.getElementById("durationInput");
+
     const recordBtn = document.getElementById("recordBtn");
     const pngBtn = document.getElementById("pngBtn");
     const clearBtn = document.getElementById("clearBtn");
     const statusText = document.getElementById("statusText");
+
+    let currentBoxWidth = 640;
+    let currentBoxHeight = 170;
 
     function hexToRgb(hex) {
       const clean = hex.replace("#", "");
@@ -521,7 +537,67 @@
       stageEl.classList.add(`bg-${bgStyleSelect.value}`, `frame-${frameStyleSelect.value}`);
     }
 
-    function syncTexts() {
+    function computeBoxDimensions() {
+      const pVal = purpleTextInput.value;
+      const wVal = whiteTextInput.value;
+      const nVal = noteTextInput.value.trim();
+
+      const pLines = pVal.trim() ? pVal.split("\n") : [];
+      const wLines = wVal.trim() ? wVal.split("\n") : [];
+      const allLines = [...pLines, ...wLines];
+      const maxLinesCount = Math.max(pLines.length, wLines.length, 1);
+      const longestLineLen = allLines.reduce((m, l) => Math.max(m, l.trim().length), 0);
+
+      const mode = shapeModeSelect.value;
+      let w = 640;
+      let h = 165;
+
+      if (mode === "smart") {
+        if (maxLinesCount >= 3 || longestLineLen >= 34) {
+          w = 720;
+          h = Math.max(190, maxLinesCount * 52 + (nVal ? 48 : 24));
+        } else if (maxLinesCount === 2) {
+          w = 620;
+          h = nVal ? 210 : 175;
+        } else {
+          w = longestLineLen <= 18 ? 480 : 620;
+          h = nVal ? 175 : 140;
+        }
+      } else if (mode === "wide") {
+        w = 780;
+        h = Math.max(150, maxLinesCount * 46 + (nVal ? 45 : 20));
+      } else if (mode === "tall") {
+        w = 380;
+        h = Math.max(260, maxLinesCount * 58 + (nVal ? 54 : 30));
+      } else if (mode === "square") {
+        w = 420;
+        h = 340;
+      } else if (mode === "custom") {
+        w = Math.max(260, Math.min(1200, Number(customWidthInput.value) || 640));
+        h = Math.max(110, Math.min(900, Number(customHeightInput.value) || 170));
+      }
+
+      if (mode !== "custom") {
+        customWidthInput.value = w;
+        customHeightInput.value = h;
+      }
+
+      currentBoxWidth = w;
+      currentBoxHeight = h;
+
+      stageEl.style.width = `${w}px`;
+      stageEl.style.minHeight = `${h}px`;
+
+      const fontSize = mode === "tall"
+        ? Math.max(20, Math.min(28, Math.floor(320 / Math.max(longestLineLen, 8))))
+        : Math.max(20, Math.min(32, Math.floor(680 / Math.max(longestLineLen, 12))));
+
+      purpleEl.style.fontSize = `${fontSize}px`;
+      whiteEl.style.fontSize = `${fontSize}px`;
+      textsAreaEl.style.minHeight = `${Math.max(85, maxLinesCount * (fontSize * 1.35) + 12)}px`;
+    }
+
+    function syncAll() {
       const pVal = purpleTextInput.value;
       const wVal = whiteTextInput.value;
       const nVal = noteTextInput.value.trim();
@@ -537,7 +613,6 @@
       purpleEl.classList.toggle("empty", !hasP);
       whiteEl.classList.toggle("empty", !hasW);
       noteEl.classList.toggle("empty", !hasN);
-      stageEl.classList.toggle("no-note", !hasN);
 
       purpleEl.classList.remove("anim-both-purple", "anim-single");
       whiteEl.classList.remove("anim-both-white", "anim-single");
@@ -550,11 +625,22 @@
       } else if (hasW) {
         whiteEl.classList.add("anim-single");
       }
+
+      computeBoxDimensions();
     }
 
-    purpleTextInput.addEventListener("input", syncTexts);
-    whiteTextInput.addEventListener("input", syncTexts);
-    noteTextInput.addEventListener("input", syncTexts);
+    purpleTextInput.addEventListener("input", syncAll);
+    whiteTextInput.addEventListener("input", syncAll);
+    noteTextInput.addEventListener("input", syncAll);
+    shapeModeSelect.addEventListener("change", syncAll);
+    customWidthInput.addEventListener("input", () => {
+      shapeModeSelect.value = "custom";
+      syncAll();
+    });
+    customHeightInput.addEventListener("input", () => {
+      shapeModeSelect.value = "custom";
+      syncAll();
+    });
     bgStyleSelect.addEventListener("change", applyStageAppearance);
     frameStyleSelect.addEventListener("change", applyStageAppearance);
 
@@ -566,7 +652,7 @@
       purpleTextInput.value = "";
       whiteTextInput.value = "";
       noteTextInput.value = "";
-      syncTexts();
+      syncAll();
       statusText.textContent = "تم تفريغ الحقول";
     });
 
@@ -602,7 +688,7 @@
       const pMid = mixHex(baseHex, 1.05);
       const pLight = mixHex(baseHex, 1.65);
 
-      const pad = 22;
+      const pad = 24;
       const boxX = pad;
       const boxY = pad;
       const boxW = width - pad * 2;
@@ -614,35 +700,35 @@
       ctx.shadowBlur = 0;
 
       if (bgMode === "glass") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
-        ctx.fillStyle = "rgba(20, 18, 34, 0.55)";
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
+        ctx.fillStyle = "rgba(20, 18, 34, 0.62)";
         ctx.fill();
       } else if (bgMode === "dark") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
         const bgGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
         bgGrad.addColorStop(0, "rgba(16, 15, 25, 0.96)");
-        bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.90)");
+        bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.92)");
         ctx.fillStyle = bgGrad;
         ctx.fill();
       }
 
       if (frameMode === "purple") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
         ctx.strokeStyle = pLight;
         ctx.lineWidth = 4;
         ctx.stroke();
       } else if (frameMode === "glass") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
         ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
         ctx.lineWidth = 3;
         ctx.stroke();
       } else if (frameMode === "double") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
         ctx.strokeStyle = pLight;
         ctx.lineWidth = 3.5;
         ctx.stroke();
 
-        drawRoundedRect(ctx, boxX - 8, boxY - 8, boxW + 16, boxH + 16, 34);
+        drawRoundedRect(ctx, boxX - 8, boxY - 8, boxW + 16, boxH + 16, 38);
         ctx.strokeStyle = "rgba(132, 97, 229, 0.55)";
         ctx.lineWidth = 2.5;
         ctx.stroke();
@@ -658,8 +744,13 @@
       const hasN = nText.length > 0;
 
       ctx.save();
-      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
       ctx.clip();
+
+      const footerZoneH = hasN ? 74 : 0;
+      const textZoneTop = boxY + 16;
+      const textZoneBottom = boxY + boxH - footerZoneH - 12;
+      const textCenterY = (textZoneTop + textZoneBottom) / 2;
 
       if (hasP || hasW) {
         let pOpacity = 1;
@@ -675,27 +766,27 @@
             const t = (cycle - 0.38) / 0.08;
             pOpacity = 1 - t;
             pOffsetX = 110 * t;
-            pScale = 1 - 0.06 * t;
+            pScale = 1 - 0.05 * t;
           } else if (cycle > 0.46 && cycle < 0.92) {
             pOpacity = 0;
             pOffsetX = -110;
-            pScale = 0.94;
+            pScale = 0.95;
           } else if (cycle >= 0.92) {
             const t = (cycle - 0.92) / 0.08;
             pOpacity = t;
             pOffsetX = -110 * (1 - t);
-            pScale = 0.94 + 0.06 * t;
+            pScale = 0.95 + 0.05 * t;
           }
 
           wOpacity = 0;
           wOffsetX = -110;
-          wScale = 0.94;
+          wScale = 0.95;
 
           if (cycle > 0.42 && cycle <= 0.50) {
             const t = (cycle - 0.42) / 0.08;
             wOpacity = t;
             wOffsetX = -110 * (1 - t);
-            wScale = 0.94 + 0.06 * t;
+            wScale = 0.95 + 0.05 * t;
           } else if (cycle > 0.50 && cycle <= 0.88) {
             wOpacity = 1;
             wOffsetX = 0;
@@ -704,26 +795,31 @@
             const t = (cycle - 0.88) / 0.08;
             wOpacity = 1 - t;
             wOffsetX = 110 * t;
-            wScale = 1 - 0.06 * t;
+            wScale = 1 - 0.05 * t;
           }
         }
 
-        const textCenterY = hasN ? height / 2 - 26 : height / 2;
+        const allLines = [
+          ...(hasP ? pText.split("\n") : []),
+          ...(hasW ? wText.split("\n") : [])
+        ];
+        const longestLen = allLines.reduce((m, l) => Math.max(m, l.trim().length), 10);
+        const fontPx = Math.max(36, Math.min(72, Math.floor((boxW * 1.45) / longestLen)));
+        const lineHeight = Math.round(fontPx * 1.25);
 
         ctx.save();
         ctx.translate(width / 2, textCenterY);
-        ctx.font = "900 54px Cairo, sans-serif";
+        ctx.font = `900 ${fontPx}px Cairo, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.shadowBlur = 0;
-        const lineHeight = 64;
 
         if (hasP && pOpacity > 0.01) {
           ctx.save();
           ctx.globalAlpha = pOpacity;
           ctx.translate(pOffsetX, 0);
           ctx.scale(pScale, pScale);
-          const gradP = ctx.createLinearGradient(-420 + wave * 300, -45, 420 + wave * 300, 45);
+          const gradP = ctx.createLinearGradient(-boxW * 0.45 + wave * 260, -40, boxW * 0.45 + wave * 260, 40);
           gradP.addColorStop(0, pDeep);
           gradP.addColorStop(0.5, pLight);
           gradP.addColorStop(1, pMid);
@@ -736,7 +832,7 @@
           ctx.globalAlpha = wOpacity;
           ctx.translate(wOffsetX, 0);
           ctx.scale(wScale, wScale);
-          const gradW = ctx.createLinearGradient(-420 + wave * 300, -45, 420 + wave * 300, 45);
+          const gradW = ctx.createLinearGradient(-boxW * 0.45 + wave * 260, -40, boxW * 0.45 + wave * 260, 40);
           gradW.addColorStop(0, "#cbd5e1");
           gradW.addColorStop(0.5, "#ffffff");
           gradW.addColorStop(1, "#e2e8f0");
@@ -748,40 +844,39 @@
       }
 
       if (hasN) {
+        const footerTopY = boxY + boxH - footerZoneH;
         ctx.save();
-        ctx.font = "800 24px Cairo, sans-serif";
-        const textWidth = Math.min(ctx.measureText(nText).width, boxW - 140);
-        const pillW = textWidth + 68;
-        const pillH = 44;
-        const pillX = width / 2 - pillW / 2;
-        const pillY = boxY + boxH - pillH - 14;
-
-        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = "rgba(14, 12, 24, 0.88)";
-        ctx.fill();
-        ctx.strokeStyle = pLight;
+        ctx.beginPath();
+        ctx.moveTo(boxX + 44, footerTopY);
+        ctx.lineTo(boxX + boxW - 44, footerTopY);
+        ctx.strokeStyle = "rgba(196, 181, 253, 0.25)";
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        ctx.beginPath();
-        ctx.arc(pillX + pillW - 20, pillY + pillH / 2, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = pLight;
-        ctx.fill();
-
-        ctx.fillStyle = "#f3e8ff";
+        ctx.font = "800 26px Cairo, sans-serif";
+        ctx.fillStyle = "#e9d5ff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(nText, width / 2 - 6, pillY + pillH / 2 + 1);
+        ctx.fillText(`✦  ${nText}`, width / 2, footerTopY + footerZoneH / 2 + 2);
         ctx.restore();
       }
 
       ctx.restore();
     }
 
+    function getExportSize() {
+      const scale = 2;
+      return {
+        w: currentBoxWidth * scale + 48,
+        h: currentBoxHeight * scale + 48
+      };
+    }
+
     pngBtn.addEventListener("click", () => {
+      const { w, h } = getExportSize();
       const canvas = document.createElement("canvas");
-      canvas.width = 1600;
-      canvas.height = 440;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext("2d", { alpha: true });
       drawScene(ctx, canvas.width, canvas.height, 0);
       const a = document.createElement("a");
@@ -792,9 +887,10 @@
     });
 
     recordBtn.addEventListener("click", async () => {
+      const { w, h } = getExportSize();
       const canvas = document.createElement("canvas");
-      canvas.width = 1600;
-      canvas.height = 440;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext("2d", { alpha: true });
 
       const stream = canvas.captureStream(60);
@@ -851,7 +947,7 @@
 
     applyPurpleHex("#8461e5");
     applyStageAppearance();
-    syncTexts();
+    syncAll();
   </script>
 </body>
 </html>
