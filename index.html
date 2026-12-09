@@ -1,23 +1,35 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو إنشاء الفيديوهات الصافية - YMS</title>
+  <title>استوديو الفيديوهات والعناصر المتحركة - YMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    /* ==========================================================================
+       DESIGN TOKENS & DARK STUDIO THEME (#37225E, #8461E5, BLACK, SILVER)
+       ========================================================================== */
     :root {
-      --purple-base: #8461e5;
+      --bg-void: #07060b;
+      --bg-panel: #110f1c;
+      --bg-card: #171426;
+      --bg-input: #0b0914;
       --purple-deep: #37225e;
-      --purple-mid: #8461e5;
-      --purple-light: #c4b5fd;
-      --purple-bright: #e9d5ff;
-
-      --white-pure: #ffffff;
-      --white-silver: #cbd5e1;
-      --white-soft: #f8fafc;
+      --purple-soothing: #8461e5;
+      --purple-bright: #b69cff;
+      --silver-text: #d4d8e4;
+      --silver-muted: #9398ad;
+      --border-subtle: rgba(132, 97, 229, 0.28);
+      --border-strong: rgba(182, 156, 255, 0.65);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --font-main: "Cairo", system-ui, -apple-system, sans-serif;
     }
 
     * {
@@ -26,329 +38,500 @@
       padding: 0;
     }
 
+    html,
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #23163d 0%, #0d0c14 65%, #07070c 100%);
-      color: #f4f4f6;
-      font-family: "Cairo", system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      gap: 20px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(55, 34, 94, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 10%, rgba(132, 97, 229, 0.14) 0%, transparent 40%),
+        var(--bg-void);
+      color: var(--silver-text);
+      font-family: var(--font-main);
+      line-height: 1.45;
+      overflow-x: hidden;
     }
 
-    .app-card {
-      width: 100%;
-      max-width: 860px;
-      background: rgba(18, 16, 29, 0.95);
-      border: 1px solid rgba(132, 97, 229, 0.35);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    .header {
+    /* ==========================================================================
+       TOP STUDIO HEADER & HAMBURGER MENU
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 60px;
+      padding: 0 18px;
+      background: rgba(13, 11, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
     }
 
-    .header h1 {
-      font-size: 20px;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple-soothing));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
       font-weight: 900;
-      color: #ede9fe;
+      font-size: 14px;
+      color: #ffffff;
     }
 
-    .badge {
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--silver-muted);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hamburger-btn {
+      width: 42px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--purple-soothing);
+      background: rgba(132, 97, 229, 0.16);
+    }
+
+    .hamburger-lines {
+      width: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hamburger-lines span {
+      display: block;
+      height: 2px;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    /* ==========================================================================
+       SLIDE-OUT HAMBURGER DRAWER (PRESETS, EXPORT SPECS, TIPS)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 3, 8, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      width: min(360px, 90vw);
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-subtle);
+      padding: 20px 18px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-head h2 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--silver-text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-section h3 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--purple-bright);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .preset-chip {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--silver-text);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(132, 97, 229, 0.18);
-      border: 1px solid rgba(196, 181, 253, 0.3);
-      color: #c4b5fd;
+      text-align: right;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
     }
 
-    .preview-box {
-      width: 100%;
-      min-height: 260px;
-      padding: 22px;
-      border-radius: 16px;
-      background-color: #09080f;
-      background-image:
-        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
-      border: 1px solid rgba(132, 97, 229, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: auto;
-      margin-bottom: 18px;
+    .preset-chip:hover {
+      border-color: var(--purple-soothing);
+      transform: translateY(-1px);
     }
 
-    .stage {
-      position: relative;
-      width: 640px;
-      min-height: 150px;
-      padding: 16px 22px 14px 22px;
+    .tip-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(55, 34, 94, 0.32);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--silver-text);
       display: flex;
       flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       MAIN SPLIT WORKSPACE (RESPONSIVE GRID)
+       ========================================================================== */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(340px, 1.25fr) minmax(360px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       LEFT COLUMN: LIVE INTERACTIVE CANVAS & QUICK ALIGNMENT PAD
+       ========================================================================== */
+    .canvas-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 76px;
+    }
+
+    @media (max-width: 1020px) {
+      .canvas-panel {
+        position: static;
+      }
+    }
+
+    .panel-top-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      overflow: hidden;
-      border-radius: 18px;
-      transition: width 0.2s ease, min-height 0.2s ease, border-radius 0.2s ease;
     }
 
-    .stage.bg-none {
-      background: transparent;
+    .selected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(132, 97, 229, 0.16);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
     }
 
-    .stage.bg-glass {
-      background: rgba(20, 18, 34, 0.62);
-    }
-
-    .stage.bg-dark {
-      background: linear-gradient(145deg, rgba(16, 15, 25, 0.96) 0%, rgba(44, 28, 78, 0.92) 100%);
-    }
-
-    .stage.frame-none {
-      border: none;
-      box-shadow: none;
-    }
-
-    .stage.frame-purple {
-      border: 2px solid rgba(196, 181, 253, 0.72);
-    }
-
-    .stage.frame-glass {
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .stage.frame-double {
-      border: 2px solid rgba(196, 181, 253, 0.75);
-      outline: 2px solid rgba(132, 97, 229, 0.38);
-      outline-offset: 4px;
-    }
-
-    .texts-area {
-      position: relative;
+    .checker-viewport {
       width: 100%;
-      flex: 1;
-      min-height: 92px;
+      min-height: 410px;
+      padding: 28px;
+      border-radius: var(--radius-md);
+      background-color: #08070d;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+      border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: auto;
+      position: relative;
     }
 
-    .animated-text {
-      position: absolute;
+    /* Main interactive stage container */
+    .stage-box {
+      position: relative;
+      width: 560px;
+      height: 260px;
+      border-radius: 22px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      flex-shrink: 0;
+      transition: border-radius 0.18s ease, border-color 0.18s ease, border-width 0.18s ease;
+    }
+
+    .stage-layers {
+      position: relative;
       width: 100%;
-      font-size: 28px;
+      height: 100%;
+    }
+
+    /* Draggable elements inside stage */
+    .canvas-item {
+      position: absolute;
+      cursor: grab;
+      touch-action: none;
+      transform-origin: center center;
+      user-select: none;
+    }
+
+    .canvas-item:active {
+      cursor: grabbing;
+    }
+
+    .canvas-item.selected {
+      outline: 2px dashed var(--purple-bright);
+      outline-offset: 3px;
+    }
+
+    .canvas-item.hidden-item {
+      display: none !important;
+    }
+
+    /* Animated text styling (crisp, zero blurry haze) */
+    .text-layer-inner {
       font-weight: 900;
       text-align: center;
       white-space: pre-line;
-      line-height: 1.35;
-      padding: 2px 10px;
+      line-height: 1.3;
+      padding: 4px 10px;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      will-change: transform, opacity, background-position;
+      pointer-events: none;
     }
 
-    .animated-text.empty {
-      display: none;
-    }
-
-    .text-purple {
+    .text-purple-grad {
       background-image: linear-gradient(
         115deg,
-        var(--purple-deep) 0%,
-        var(--purple-mid) 25%,
-        var(--purple-bright) 50%,
-        var(--purple-light) 75%,
-        var(--purple-deep) 100%
+        var(--grad-p-deep, #37225e) 0%,
+        var(--grad-p-mid, #8461e5) 28%,
+        var(--grad-p-bright, #e9d5ff) 52%,
+        var(--grad-p-light, #c4b5fd) 76%,
+        var(--grad-p-deep, #37225e) 100%
       );
       background-size: 260% 260%;
     }
 
-    .text-white {
+    .text-white-grad {
       background-image: linear-gradient(
         115deg,
-        var(--white-silver) 0%,
-        var(--white-pure) 30%,
-        #94a3b8 52%,
-        var(--white-pure) 75%,
-        var(--white-soft) 100%
+        #94a3b8 0%,
+        #ffffff 28%,
+        #cbd5e1 52%,
+        #ffffff 78%,
+        #e2e8f0 100%
       );
       background-size: 260% 260%;
     }
 
-    .note-footer {
-      width: 100%;
-      padding-top: 7px;
-      border-top: 1px solid rgba(196, 181, 253, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #d8b4fe;
-      line-height: 1.3;
-      text-align: center;
+    .anim-gradient-only {
+      animation: gradSweep 3.4s ease-in-out infinite;
     }
 
-    .note-footer::before {
-      content: "✦";
-      color: var(--purple-light);
-      font-size: 11px;
-      flex-shrink: 0;
-    }
-
-    .note-footer.empty {
-      display: none;
-    }
-
-    .anim-both-purple {
+    .anim-dual-purple {
       animation:
-        shiftColors 3.5s ease-in-out infinite,
-        slidePurple 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        gradSweep 3.4s ease-in-out infinite,
+        swapSlotA 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
-    .anim-both-white {
+    .anim-dual-white {
       animation:
-        shiftColors 3.5s ease-in-out infinite,
-        slideWhite 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        gradSweep 3.4s ease-in-out infinite,
+        swapSlotB 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
-    .anim-single {
-      opacity: 1 !important;
-      transform: translateX(0) scale(1) !important;
-      animation: shiftColors 3.5s ease-in-out infinite;
-    }
-
-    @keyframes shiftColors {
+    @keyframes gradSweep {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes slidePurple {
-      0%, 38% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-      46% {
-        opacity: 0;
-        transform: translateX(60px) scale(0.95);
-      }
-      92% {
-        opacity: 0;
-        transform: translateX(-60px) scale(0.95);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
+    @keyframes swapSlotA {
+      0%, 40% { opacity: 1; }
+      47%, 91% { opacity: 0; }
+      98%, 100% { opacity: 1; }
     }
 
-    @keyframes slideWhite {
-      0%, 42% {
-        opacity: 0;
-        transform: translateX(-60px) scale(0.95);
-      }
-      50%, 88% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-      96%, 100% {
-        opacity: 0;
-        transform: translateX(60px) scale(0.95);
-      }
+    @keyframes swapSlotB {
+      0%, 43% { opacity: 0; }
+      50%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
     }
 
-    .controls {
+    /* Bottom compact non-overlapping note */
+    .note-layer-inner {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(13, 11, 22, 0.88);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      color: #f3e8ff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       QUICK 8-DIRECTION + CENTER SNAP PAD & EXPORT BAR
+       ========================================================================== */
+    .snap-export-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: auto 1fr;
       gap: 14px;
-      margin-bottom: 18px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
     }
 
-    .field {
+    @media (max-width: 640px) {
+      .snap-export-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .snap-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .snap-btn {
+      width: 38px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--silver-text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .snap-btn:hover {
+      background: rgba(132, 97, 229, 0.22);
+      border-color: var(--purple-bright);
+      color: #ffffff;
+    }
+
+    .snap-btn.center-btn {
+      background: rgba(55, 34, 94, 0.55);
+      color: var(--purple-bright);
+    }
+
+    .export-cluster {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .field.span-2 {
-      grid-column: span 2;
-    }
-
-    .field label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #c4b5fd;
-    }
-
-    .field textarea,
-    .field input[type="text"],
-    .field input[type="number"],
-    .field select {
-      background: rgba(11, 10, 19, 0.92);
-      border: 1px solid rgba(132, 97, 229, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      resize: vertical;
-    }
-
-    .field textarea {
-      min-height: 64px;
-      line-height: 1.45;
-    }
-
-    .field input[type="color"] {
-      width: 100%;
-      height: 42px;
-      background: transparent;
-      border: 1px solid rgba(132, 97, 229, 0.35);
-      border-radius: 10px;
-      cursor: pointer;
-      padding: 3px;
-    }
-
-    .actions {
+    .export-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
+      gap: 8px;
     }
 
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
     }
 
     .btn:active {
@@ -356,158 +539,717 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #6d48d6, #9b7bff);
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple-soothing));
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(132, 97, 229, 0.35);
+      border: 1px solid rgba(182, 156, 255, 0.4);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e4eb;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-input);
+      color: var(--silver-text);
+      border: 1px solid var(--border-subtle);
     }
 
-    .status {
-      font-size: 13px;
-      color: #a5f3fc;
+    .btn-secondary:hover {
+      border-color: var(--purple-soothing);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .status-line {
+      font-size: 12px;
       font-weight: 700;
+      color: var(--purple-bright);
     }
 
-    @media (max-width: 640px) {
-      .field.span-2 {
-        grid-column: span 1;
+    /* ==========================================================================
+       RIGHT COLUMN: TABBED / GROUPED STUDIO CONTROLS
+       ========================================================================== */
+    .inspector-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tab-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--silver-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple-soothing));
+      color: #ffffff;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .card-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-group-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
       }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--silver-muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--purple-soothing);
+    }
+
+    .field textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    .field input[type="color"] {
+      width: 100%;
+      height: 36px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--purple-soothing);
+      cursor: pointer;
+    }
+
+    /* Shape gallery & layer stack */
+    .add-shapes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shape-add-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(132, 97, 229, 0.14);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .shape-add-btn:hover {
+      border-color: var(--purple-bright);
+      background: rgba(132, 97, 229, 0.26);
+    }
+
+    .layers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .layer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .layer-row.active {
+      border-color: var(--purple-bright);
+      background: rgba(132, 97, 229, 0.16);
+    }
+
+    .layer-row-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--silver-text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      color: #ffffff;
+      border-color: var(--purple-soothing);
     }
   </style>
 </head>
 <body>
-  <div class="app-card">
-    <div class="header">
-      <h1>استوديو إنشاء الفيديوهات الصافية</h1>
-      <span class="badge">شكل تلقائي ذكي • تحكم بالمربع • بدون تمويه</span>
+  <!-- ========================================================================
+       TOP HEADER WITH HAMBURGER BUTTON
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">YMS</div>
+      <div>
+        <div class="brand-title">استوديو العناصر والفيديو</div>
+        <div class="brand-sub">تحرير حر • طبقات غير محدودة • تصدير صافي</div>
+      </div>
     </div>
 
-    <div class="preview-box">
-      <div class="stage bg-dark frame-purple" id="stageEl">
-        <div class="texts-area" id="textsAreaEl">
-          <div class="animated-text text-purple" id="purpleEl"></div>
-          <div class="animated-text text-white" id="whiteEl"></div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-secondary" id="quickAddPillBtn">+ كبسولة طولية</button>
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="فتح القائمة الجانبية">
+        <span class="hamburger-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SLIDE-OUT HAMBURGER MENU DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="studioDrawer" aria-label="قائمة الاستوديو">
+    <div class="drawer-head">
+      <h2>قائمة الاستوديو والإعدادات</h2>
+      <button type="button" class="close-btn" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <h3>قوالب جاهزة سريعة</h3>
+      <div class="preset-grid">
+        <button type="button" class="preset-chip" data-preset="bio-follow">رابط الدعم + فولو</button>
+        <button type="button" class="preset-chip" data-preset="vertical-pill">كبسولة طولية أنيقة</button>
+        <button type="button" class="preset-chip" data-preset="single-title">عنوان واحد متعدد الأسطر</button>
+        <button type="button" class="preset-chip" data-preset="clean-frame">إطار وأشكال فقط</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h3>إعدادات التصدير</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label for="durationInput">مدة الفيديو (ث)</label>
+          <input type="number" id="durationInput" value="8" min="3" max="30" />
         </div>
-        <div class="note-footer empty" id="noteEl"></div>
+        <div class="field">
+          <label for="scaleFactorInput">مضاعف الدقة (Scale)</label>
+          <select id="scaleFactorInput">
+            <option value="1">1x (قياسي)</option>
+            <option value="2" selected>2x (عالي الوضوح)</option>
+            <option value="3">3x (فائق الدقة)</option>
+          </select>
+        </div>
       </div>
     </div>
 
-    <div class="controls">
-      <div class="field span-2">
-        <label for="purpleTextInput">النص الأول — بنفسجي متدرج (اختياري، يدعم عدة أسطر)</label>
-        <textarea id="purpleTextInput" placeholder="اكتب النص الأول هنا أو اتركه فارغاً..."></textarea>
-      </div>
-
-      <div class="field span-2">
-        <label for="whiteTextInput">النص الثاني — أبيض/فضي متدرج (اختياري، يدعم عدة أسطر)</label>
-        <textarea id="whiteTextInput" placeholder="اكتب النص الثاني هنا أو اتركه فارغاً..."></textarea>
-      </div>
-
-      <div class="field span-2">
-        <label for="noteTextInput">ملاحظة سفلية صغيرة ومميزة (اختياري — تظهر في أسفل المربع لحالها)</label>
-        <input type="text" id="noteTextInput" placeholder="مثال: لكل دولارين = دقيقتين • فولو = 5 ثواني" />
-      </div>
-
-      <div class="field">
-        <label for="shapeModeSelect">شكل المربع</label>
-        <select id="shapeModeSelect">
-          <option value="smart" selected>تلقائي ذكي حسب الرسالة</option>
-          <option value="wide">عريض أفقي</option>
-          <option value="tall">طويل / عمودي مرتب</option>
-          <option value="square">مربع متوازن</option>
-          <option value="custom">مخصص يدوي</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="customWidthInput">عرض المربع (px)</label>
-        <input type="number" id="customWidthInput" value="640" min="260" max="1200" step="10" />
-      </div>
-
-      <div class="field">
-        <label for="customHeightInput">ارتفاع المربع (px)</label>
-        <input type="number" id="customHeightInput" value="170" min="110" max="900" step="10" />
-      </div>
-
-      <div class="field">
-        <label for="bgStyleSelect">خلفية المربع</label>
-        <select id="bgStyleSelect">
-          <option value="none">بدون خلفية (شفاف)</option>
-          <option value="glass">شبه شفافة مرتبة</option>
-          <option value="dark" selected>داكنة بنفسجية</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="frameStyleSelect">شكل الإطار</label>
-        <select id="frameStyleSelect">
-          <option value="none">بدون إطار</option>
-          <option value="purple" selected>إطار بنفسجي صافي</option>
-          <option value="glass">إطار فضي خفيف</option>
-          <option value="double">إطار مزدوج صافي</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="purpleColorInput">كود اللون البنفسجي الأساسي</label>
-        <input type="color" id="purpleColorInput" value="#8461e5" />
-      </div>
-
-      <div class="field">
-        <label for="durationInput">مدة الفيديو (بالثواني)</label>
-        <input type="number" id="durationInput" value="8" min="4" max="30" />
+    <div class="drawer-section">
+      <h3>أدوات سريعة</h3>
+      <div class="grid-2">
+        <button type="button" class="btn btn-secondary" id="clearTextsDrawerBtn">تفريغ النصوص</button>
+        <button type="button" class="btn btn-danger" id="clearShapesDrawerBtn">حذف كل الأشكال</button>
       </div>
     </div>
 
-    <div class="actions">
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="recordBtn">تصدير فيديو صافي الآن</button>
-        <button class="btn btn-secondary" id="pngBtn">حفظ لقطة PNG شفافة</button>
-        <button class="btn btn-secondary" id="clearBtn">تفريغ الكل</button>
-      </div>
-      <div class="status" id="statusText">جاهز للمعاينة والتصدير</div>
+    <div class="tip-box">
+      <strong>نصائح سريعة:</strong>
+      <span>• اضغط على أي عنصر أو شكل داخل المعاينة واسحبه بحرية أو استخدم لوحة الاتجاهات الـ 9 (الأطراف والوسط).</span>
+      <span>• ترك النص الأول أو الثاني أو الملاحظة فارغاً يخفي العنصر بالكامل من المعاينة والتصدير.</span>
+      <span>• التصدير بدون ضبابية أو هالة مشوشة، مع إبقاء الخلفية شفافة خارج الإطار.</span>
     </div>
-  </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN SPLIT WORKSPACE
+       ======================================================================== -->
+  <main class="workspace">
+    <!-- LEFT: LIVE INTERACTIVE CANVAS & POSITIONING PAD -->
+    <section class="canvas-panel" aria-label="منطقة المعاينة التفاعلية">
+      <div class="panel-top-bar">
+        <div class="selected-pill" id="selectedBadge">المحدد: النص البنفسجي</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-btn" id="bringFwdBtn">تقديم طبقة</button>
+          <button type="button" class="mini-btn" id="sendBwdBtn">تأخير طبقة</button>
+          <button type="button" class="mini-btn" id="delSelectedBtn">حذف المحدد</button>
+        </div>
+      </div>
+
+      <div class="checker-viewport" id="checkerViewport">
+        <div class="stage-box" id="stageBox">
+          <div class="stage-layers" id="stageLayers">
+            <!-- Dynamic shape layers & text/note layers rendered here -->
+            <div class="canvas-item" id="item-text1" data-id="text1">
+              <div class="text-layer-inner text-purple-grad" id="text1Inner"></div>
+            </div>
+
+            <div class="canvas-item" id="item-text2" data-id="text2">
+              <div class="text-layer-inner text-white-grad" id="text2Inner"></div>
+            </div>
+
+            <div class="canvas-item" id="item-note" data-id="note">
+              <div class="note-layer-inner" id="noteInner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="snap-export-grid">
+        <!-- 9-point quick alignment pad: top/mid/bottom x right/center/left -->
+        <div>
+          <div style="font-size:11px; color:var(--silver-muted); font-weight:800; margin-bottom:5px; text-align:center;">
+            محاذاة سريعة للعنصر
+          </div>
+          <div class="snap-pad" id="snapPad">
+            <button type="button" class="snap-btn" data-pos="top-right" title="فوق يمين">↗</button>
+            <button type="button" class="snap-btn" data-pos="top-center" title="فوق وسط">↑</button>
+            <button type="button" class="snap-btn" data-pos="top-left" title="فوق يسار">↖</button>
+            <button type="button" class="snap-btn" data-pos="mid-right" title="يمين">→</button>
+            <button type="button" class="snap-btn center-btn" data-pos="center" title="وسط">●</button>
+            <button type="button" class="snap-btn" data-pos="mid-left" title="يسار">←</button>
+            <button type="button" class="snap-btn" data-pos="bottom-right" title="تحت يمين">↘</button>
+            <button type="button" class="snap-btn" data-pos="bottom-center" title="تحت وسط">↓</button>
+            <button type="button" class="snap-btn" data-pos="bottom-left" title="تحت يسار">↙</button>
+          </div>
+        </div>
+
+        <div class="export-cluster">
+          <div class="export-buttons">
+            <button type="button" class="btn btn-primary" id="exportVideoBtn">تصدير فيديو صافي (WebM)</button>
+            <button type="button" class="btn btn-secondary" id="exportPngBtn">حفظ صورة PNG شفافة</button>
+          </div>
+          <div class="status-line" id="statusLine">جاهز — اسحب أي عنصر أو اختر اتجاهاً من اللوحة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: ORGANIZED TABBED INSPECTOR -->
+    <section class="inspector-panel" aria-label="لوحة التحكم والتخصيص">
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-texts">النصوص</button>
+        <button type="button" class="tab-btn" data-tab="tab-shapes">الأشكال</button>
+        <button type="button" class="tab-btn" data-tab="tab-frame">الإطار</button>
+        <button type="button" class="tab-btn" data-tab="tab-element">الموضع</button>
+      </div>
+
+      <!-- TAB 1: OPTIONAL MULTI-LINE TEXTS & BOTTOM NOTE -->
+      <div class="tab-pane active" id="tab-texts">
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>النص الأول (بنفسجي متدرج — اختياري)</span>
+            <span style="font-size:11px; color:var(--silver-muted);">عدة أسطر</span>
+          </div>
+          <div class="field">
+            <textarea id="text1Input" placeholder="اكتب النص الأول هنا أو اتركه فارغاً لإخفائه..."></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="purpleBaseColor">اللون البنفسجي الأساسي</label>
+              <input type="color" id="purpleBaseColor" value="#8461e5" />
+            </div>
+            <div class="field">
+              <label for="purpleDeepColor">الدرجة البنفسجية الداكنة</label>
+              <input type="color" id="purpleDeepColor" value="#37225e" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>النص الثاني (أبيض/فضي متدرج — اختياري)</span>
+            <span style="font-size:11px; color:var(--silver-muted);">عدة أسطر</span>
+          </div>
+          <div class="field">
+            <textarea id="text2Input" placeholder="اكتب النص الثاني هنا أو اتركه فارغاً لإخفائه..."></textarea>
+          </div>
+        </div>
+
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>الملاحظة السفلية (اختيارية — مدمجة ومرتبة)</span>
+          </div>
+          <div class="field">
+            <input type="text" id="noteInput" placeholder="مثال: لكل 2$ = دقيقتين • فولو = 5 ثواني" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: UNLIMITED CUSTOM SHAPES & LAYERS -->
+      <div class="tab-pane" id="tab-shapes">
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>إضافة أشكال لا نهائية</span>
+          </div>
+          <div class="add-shapes-row">
+            <button type="button" class="shape-add-btn" data-add-shape="pill">+ كبسولة طولية</button>
+            <button type="button" class="shape-add-btn" data-add-shape="circle">+ دائرة</button>
+            <button type="button" class="shape-add-btn" data-add-shape="rect">+ مستطيل حواف</button>
+            <button type="button" class="shape-add-btn" data-add-shape="line">+ خط فاصل</button>
+            <button type="button" class="shape-add-btn" data-add-shape="star">+ نجمة</button>
+            <button type="button" class="shape-add-btn" data-add-shape="diamond">+ معين</button>
+          </div>
+        </div>
+
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>الطبقات النشطة</span>
+            <span id="layersCountLabel" style="font-size:11px; color:var(--purple-bright);"></span>
+          </div>
+          <div class="layers-list" id="layersList"></div>
+        </div>
+
+        <div class="card-group" id="shapeEditorCard">
+          <div class="card-group-title">
+            <span>خصائص الشكل المحدد</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="shapeFillColor">لون التعبئة</label>
+              <input type="color" id="shapeFillColor" value="#ffffff" />
+            </div>
+            <div class="field">
+              <label for="shapeStrokeColor">لون الحد</label>
+              <input type="color" id="shapeStrokeColor" value="#8461e5" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="shapeWidthInput">العرض</label>
+              <input type="number" id="shapeWidthInput" min="12" max="900" value="110" />
+            </div>
+            <div class="field">
+              <label for="shapeHeightInput">الارتفاع</label>
+              <input type="number" id="shapeHeightInput" min="4" max="900" value="190" />
+            </div>
+            <div class="field">
+              <label for="shapeRadiusInput">استدارة الزوايا</label>
+              <input type="number" id="shapeRadiusInput" min="0" max="300" value="55" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="shapeStrokeWidthInput">سُمك الحد</label>
+              <input type="number" id="shapeStrokeWidthInput" min="0" max="30" value="0" />
+            </div>
+            <div class="field">
+              <label for="shapeOpacityInput">الشفافية (<span id="shapeOpacityVal">100%</span>)</label>
+              <input type="range" id="shapeOpacityInput" min="5" max="100" value="100" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FRAME & BOX BACKGROUND CUSTOMIZATION -->
+      <div class="tab-pane" id="tab-frame">
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>شكل وأبعاد المربع / الإطار الرئيسي</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="boxShapePreset">نمط الشكل العام</label>
+              <select id="boxShapePreset">
+                <option value="smart" selected>تلقائي ذكي حسب المحتوى</option>
+                <option value="wide">عريض أفقي</option>
+                <option value="vertical-pill">طويل / عمودي (مثل الكبسولة)</option>
+                <option value="square">مربع متوازن</option>
+                <option value="custom">مخصص يدوياً</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="boxCornerRadius">استدارة إطار المربع</label>
+              <input type="number" id="boxCornerRadius" min="0" max="240" value="24" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="boxWidthInput">عرض المربع (px)</label>
+              <input type="number" id="boxWidthInput" min="140" max="1200" value="560" />
+            </div>
+            <div class="field">
+              <label for="boxHeightInput">ارتفاع المربع (px)</label>
+              <input type="number" id="boxHeightInput" min="100" max="1000" value="260" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>خلفية المربع ولون الإطار</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="boxBgMode">خلفية داخل المربع</label>
+              <select id="boxBgMode">
+                <option value="transparent">بدون خلفية (شفاف)</option>
+                <option value="glass">شبه شفافة داكنة</option>
+                <option value="solid" selected>داكنة بنفسجية صافية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="boxBorderStyle">نوع الإطار</label>
+              <select id="boxBorderStyle">
+                <option value="none">بدون إطار</option>
+                <option value="solid" selected>خط متصل صافي</option>
+                <option value="dashed">خط متقطع</option>
+                <option value="double">إطار مزدوج</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="boxFrameColor">لون الإطار</label>
+              <input type="color" id="boxFrameColor" value="#8461e5" />
+            </div>
+            <div class="field">
+              <label for="boxBgColor">لون الخلفية</label>
+              <input type="color" id="boxBgColor" value="#120f1e" />
+            </div>
+            <div class="field">
+              <label for="boxBorderWidth">سُمك الإطار</label>
+              <input type="number" id="boxBorderWidth" min="0" max="20" value="2" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SELECTED ELEMENT POSITION, SCALE & ROTATION -->
+      <div class="tab-pane" id="tab-element">
+        <div class="card-group">
+          <div class="card-group-title">
+            <span>تحكم دقيق بالعنصر المحدد</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="elPosX">الموقع الأفقي X (px)</label>
+              <input type="number" id="elPosX" step="1" />
+            </div>
+            <div class="field">
+              <label for="elPosY">الموقع الرأسي Y (px)</label>
+              <input type="number" id="elPosY" step="1" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="elScaleInput">حجم العنصر (<span id="elScaleVal">100%</span>)</label>
+              <input type="range" id="elScaleInput" min="35" max="250" value="100" />
+            </div>
+            <div class="field">
+              <label for="elRotateInput">الدوران (<span id="elRotateVal">0°</span>)</label>
+              <input type="range" id="elRotateInput" min="-180" max="180" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="elFontSizeInput">حجم خط النصوص (px)</label>
+            <input type="number" id="elFontSizeInput" min="14" max="120" value="30" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const stageEl = document.getElementById("stageEl");
-    const textsAreaEl = document.getElementById("textsAreaEl");
-    const purpleEl = document.getElementById("purpleEl");
-    const whiteEl = document.getElementById("whiteEl");
-    const noteEl = document.getElementById("noteEl");
+    /* ========================================================================
+       APPLICATION STATE & DEFAULT ELEMENTS
+       ======================================================================== */
+    const state = {
+      text1: "رابط الدعم بالبايو",
+      text2: "سوّ فولو لاهنت",
+      note: "",
+      purpleBase: "#8461e5",
+      purpleDeep: "#37225e",
+      fontSize: 30,
 
-    const purpleTextInput = document.getElementById("purpleTextInput");
-    const whiteTextInput = document.getElementById("whiteTextInput");
-    const noteTextInput = document.getElementById("noteTextInput");
-    const shapeModeSelect = document.getElementById("shapeModeSelect");
-    const customWidthInput = document.getElementById("customWidthInput");
-    const customHeightInput = document.getElementById("customHeightInput");
-    const bgStyleSelect = document.getElementById("bgStyleSelect");
-    const frameStyleSelect = document.getElementById("frameStyleSelect");
-    const purpleColorInput = document.getElementById("purpleColorInput");
-    const durationInput = document.getElementById("durationInput");
+      boxPreset: "smart",
+      boxWidth: 560,
+      boxHeight: 240,
+      boxRadius: 24,
+      boxBgMode: "solid",
+      boxBgColor: "#120f1e",
+      boxBorderStyle: "solid",
+      boxFrameColor: "#8461e5",
+      boxBorderWidth: 2,
 
-    const recordBtn = document.getElementById("recordBtn");
-    const pngBtn = document.getElementById("pngBtn");
-    const clearBtn = document.getElementById("clearBtn");
-    const statusText = document.getElementById("statusText");
+      durationSec: 8,
+      exportScale: 2,
 
-    let currentBoxWidth = 640;
-    let currentBoxHeight = 170;
+      selectedId: "text1",
+      layerOrder: ["text1", "text2", "note"],
+      transforms: {
+        text1: { x: 280, y: 95, scale: 1, rotate: 0 },
+        text2: { x: 280, y: 95, scale: 1, rotate: 0 },
+        note: { x: 280, y: 205, scale: 1, rotate: 0 }
+      },
+      shapes: []
+    };
 
+    let shapeCounter = 0;
+
+    /* ========================================================================
+       DOM REFERENCES
+       ======================================================================== */
+    const stageBox = document.getElementById("stageBox");
+    const stageLayers = document.getElementById("stageLayers");
+    const text1El = document.getElementById("item-text1");
+    const text2El = document.getElementById("item-text2");
+    const noteEl = document.getElementById("item-note");
+    const text1Inner = document.getElementById("text1Inner");
+    const text2Inner = document.getElementById("text2Inner");
+    const noteInner = document.getElementById("noteInner");
+
+    const text1Input = document.getElementById("text1Input");
+    const text2Input = document.getElementById("text2Input");
+    const noteInput = document.getElementById("noteInput");
+    const purpleBaseColor = document.getElementById("purpleBaseColor");
+    const purpleDeepColor = document.getElementById("purpleDeepColor");
+
+    const boxShapePreset = document.getElementById("boxShapePreset");
+    const boxWidthInput = document.getElementById("boxWidthInput");
+    const boxHeightInput = document.getElementById("boxHeightInput");
+    const boxCornerRadius = document.getElementById("boxCornerRadius");
+    const boxBgMode = document.getElementById("boxBgMode");
+    const boxBgColor = document.getElementById("boxBgColor");
+    const boxBorderStyle = document.getElementById("boxBorderStyle");
+    const boxFrameColor = document.getElementById("boxFrameColor");
+    const boxBorderWidth = document.getElementById("boxBorderWidth");
+
+    const shapeFillColor = document.getElementById("shapeFillColor");
+    const shapeStrokeColor = document.getElementById("shapeStrokeColor");
+    const shapeWidthInput = document.getElementById("shapeWidthInput");
+    const shapeHeightInput = document.getElementById("shapeHeightInput");
+    const shapeRadiusInput = document.getElementById("shapeRadiusInput");
+    const shapeStrokeWidthInput = document.getElementById("shapeStrokeWidthInput");
+    const shapeOpacityInput = document.getElementById("shapeOpacityInput");
+    const shapeOpacityVal = document.getElementById("shapeOpacityVal");
+
+    const elPosX = document.getElementById("elPosX");
+    const elPosY = document.getElementById("elPosY");
+    const elScaleInput = document.getElementById("elScaleInput");
+    const elScaleVal = document.getElementById("elScaleVal");
+    const elRotateInput = document.getElementById("elRotateInput");
+    const elRotateVal = document.getElementById("elRotateVal");
+    const elFontSizeInput = document.getElementById("elFontSizeInput");
+
+    const layersList = document.getElementById("layersList");
+    const layersCountLabel = document.getElementById("layersCountLabel");
+    const selectedBadge = document.getElementById("selectedBadge");
+    const statusLine = document.getElementById("statusLine");
+
+    /* ========================================================================
+       COLOR & GEOMETRY UTILITIES
+       ======================================================================== */
     function hexToRgb(hex) {
-      const clean = hex.replace("#", "");
-      const num = parseInt(clean, 16);
+      const clean = (hex || "#8461e5").replace("#", "");
+      const num = parseInt(clean.length === 3
+        ? clean.split("").map(c => c + c).join("")
+        : clean, 16);
       return {
         r: (num >> 16) & 255,
         g: (num >> 8) & 255,
@@ -515,439 +1257,861 @@
       };
     }
 
-    function mixHex(hex, factor) {
+    function rgbaString(hex, alpha) {
       const { r, g, b } = hexToRgb(hex);
-      const nr = Math.max(0, Math.min(255, Math.round(r * factor)));
-      const ng = Math.max(0, Math.min(255, Math.round(g * factor)));
-      const nb = Math.max(0, Math.min(255, Math.round(b * factor)));
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function lightenHex(hex, amount = 0.35) {
+      const { r, g, b } = hexToRgb(hex);
+      const nr = Math.min(255, Math.round(r + (255 - r) * amount));
+      const ng = Math.min(255, Math.round(g + (255 - g) * amount));
+      const nb = Math.min(255, Math.round(b + (255 - b) * amount));
       return `#${[nr, ng, nb].map(v => v.toString(16).padStart(2, "0")).join("")}`;
     }
 
-    function applyPurpleHex(hex) {
-      const root = document.documentElement;
-      root.style.setProperty("--purple-base", hex);
-      root.style.setProperty("--purple-deep", mixHex(hex, 0.42));
-      root.style.setProperty("--purple-mid", mixHex(hex, 1.0));
-      root.style.setProperty("--purple-light", mixHex(hex, 1.45));
-      root.style.setProperty("--purple-bright", mixHex(hex, 1.75));
+    function getShapeById(id) {
+      return state.shapes.find(s => s.id === id) || null;
     }
 
-    function applyStageAppearance() {
-      stageEl.classList.remove("bg-none", "bg-glass", "bg-dark", "frame-none", "frame-purple", "frame-glass", "frame-double");
-      stageEl.classList.add(`bg-${bgStyleSelect.value}`, `frame-${frameStyleSelect.value}`);
+    function getElementLabel(id) {
+      if (id === "text1") return "النص البنفسجي";
+      if (id === "text2") return "النص الأبيض";
+      if (id === "note") return "الملاحظة السفلية";
+      const sh = getShapeById(id);
+      return sh ? sh.name : "عنصر";
     }
 
-    function computeBoxDimensions() {
-      const pVal = purpleTextInput.value;
-      const wVal = whiteTextInput.value;
-      const nVal = noteTextInput.value.trim();
+    /* ========================================================================
+       HAMBURGER DRAWER & TABS
+       ======================================================================== */
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const studioDrawer = document.getElementById("studioDrawer");
 
-      const pLines = pVal.trim() ? pVal.split("\n") : [];
-      const wLines = wVal.trim() ? wVal.split("\n") : [];
-      const allLines = [...pLines, ...wLines];
-      const maxLinesCount = Math.max(pLines.length, wLines.length, 1);
-      const longestLineLen = allLines.reduce((m, l) => Math.max(m, l.trim().length), 0);
+    function setDrawerOpen(open) {
+      studioDrawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+    }
 
-      const mode = shapeModeSelect.value;
-      let w = 640;
-      let h = 165;
+    hamburgerBtn.addEventListener("click", () => setDrawerOpen(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawerOpen(false));
+    drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
 
-      if (mode === "smart") {
-        if (maxLinesCount >= 3 || longestLineLen >= 34) {
-          w = 720;
-          h = Math.max(190, maxLinesCount * 52 + (nVal ? 48 : 24));
-        } else if (maxLinesCount === 2) {
-          w = 620;
-          h = nVal ? 210 : 175;
-        } else {
-          w = longestLineLen <= 18 ? 480 : 620;
-          h = nVal ? 175 : 140;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    /* ========================================================================
+       SMART AUTO-SIZING FOR MAIN FRAME/BOX
+       ======================================================================== */
+    function recomputeBoxSize() {
+      const has1 = state.text1.trim().length > 0;
+      const has2 = state.text2.trim().length > 0;
+      const hasN = state.note.trim().length > 0;
+
+      const lines1 = has1 ? state.text1.split("\n") : [];
+      const lines2 = has2 ? state.text2.split("\n") : [];
+      const maxLines = Math.max(lines1.length, lines2.length, 1);
+      const maxChars = [...lines1, ...lines2].reduce((m, l) => Math.max(m, l.trim().length), 0);
+
+      if (state.boxPreset === "smart") {
+        const w = Math.max(320, Math.min(820, maxChars * 18 + 180));
+        const h = Math.max(150, maxLines * (state.fontSize * 1.45) + (hasN ? 96 : 68));
+        state.boxWidth = w;
+        state.boxHeight = h;
+      } else if (state.boxPreset === "wide") {
+        state.boxWidth = 780;
+        state.boxHeight = Math.max(155, maxLines * (state.fontSize * 1.4) + (hasN ? 92 : 64));
+      } else if (state.boxPreset === "vertical-pill") {
+        state.boxWidth = 260;
+        state.boxHeight = Math.max(360, maxLines * (state.fontSize * 1.6) + (hasN ? 110 : 80));
+      } else if (state.boxPreset === "square") {
+        state.boxWidth = 380;
+        state.boxHeight = 360;
+      } else if (state.boxPreset === "custom") {
+        state.boxWidth = Math.max(140, Math.min(1200, Number(boxWidthInput.value) || 560));
+        state.boxHeight = Math.max(100, Math.min(1000, Number(boxHeightInput.value) || 240));
+      }
+
+      if (state.boxPreset !== "custom") {
+        boxWidthInput.value = state.boxWidth;
+        boxHeightInput.value = state.boxHeight;
+      }
+
+      // Keep positions nicely inside updated box bounds
+      Object.keys(state.transforms).forEach(id => {
+        const t = state.transforms[id];
+        t.x = Math.max(24, Math.min(state.boxWidth - 24, t.x));
+        t.y = Math.max(24, Math.min(state.boxHeight - 24, t.y));
+      });
+    }
+
+    /* ========================================================================
+       SHAPE LAYER CREATION & SVG RENDERING
+       ======================================================================== */
+    function addCustomShape(type) {
+      shapeCounter += 1;
+      const id = `shape-${shapeCounter}`;
+      const names = {
+        pill: `كبسولة طولية ${shapeCounter}`,
+        circle: `دائرة ${shapeCounter}`,
+        rect: `مستطيل ${shapeCounter}`,
+        line: `خط فاصل ${shapeCounter}`,
+        star: `نجمة ${shapeCounter}`,
+        diamond: `معين ${shapeCounter}`
+      };
+
+      const defaultsByType = {
+        pill: { w: 96, h: 175, r: 48, fill: "#ffffff", stroke: "#8461e5", strokeW: 0 },
+        circle: { w: 110, h: 110, r: 999, fill: "#8461e5", stroke: "#ffffff", strokeW: 2 },
+        rect: { w: 180, h: 90, r: 16, fill: "#37225e", stroke: "#c4b5fd", strokeW: 2 },
+        line: { w: 220, h: 8, r: 4, fill: "#c4b5fd", stroke: "#c4b5fd", strokeW: 0 },
+        star: { w: 110, h: 110, r: 0, fill: "#c4b5fd", stroke: "#37225e", strokeW: 2 },
+        diamond: { w: 110, h: 110, r: 10, fill: "#37225e", stroke: "#c4b5fd", strokeW: 2 }
+      };
+
+      const cfg = defaultsByType[type] || defaultsByType.rect;
+      const shape = {
+        id,
+        type,
+        name: names[type] || `شكل ${shapeCounter}`,
+        fill: cfg.fill,
+        stroke: cfg.stroke,
+        strokeWidth: cfg.strokeW,
+        width: cfg.w,
+        height: cfg.h,
+        radius: cfg.r,
+        opacity: 1
+      };
+
+      state.shapes.push(shape);
+      state.layerOrder.push(id);
+      state.transforms[id] = {
+        x: Math.round(state.boxWidth / 2),
+        y: Math.round(state.boxHeight / 2),
+        scale: 1,
+        rotate: 0
+      };
+      state.selectedId = id;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "canvas-item";
+      wrapper.id = `item-${id}`;
+      wrapper.dataset.id = id;
+      wrapper.innerHTML = `<svg class="shape-svg" style="display:block; overflow:visible;"></svg>`;
+      stageLayers.appendChild(wrapper);
+
+      bindDragEvents(wrapper, id);
+      syncInspectorToSelection();
+      renderAll();
+    }
+
+    function buildShapeSvgMarkup(shape) {
+      const w = Math.max(8, shape.width);
+      const h = Math.max(4, shape.height);
+      const sw = Math.max(0, shape.strokeWidth);
+      const r = shape.type === "circle"
+        ? Math.min(w, h) / 2
+        : Math.min(shape.radius, w / 2, h / 2);
+
+      let inner = "";
+      if (shape.type === "star") {
+        const cx = w / 2;
+        const cy = h / 2;
+        const outerR = Math.min(w, h) / 2;
+        const innerR = outerR * 0.44;
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? outerR : innerR;
+          const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+          pts.push(`${(cx + Math.cos(angle) * rad).toFixed(1)},${(cy + Math.sin(angle) * rad).toFixed(1)}`);
         }
-      } else if (mode === "wide") {
-        w = 780;
-        h = Math.max(150, maxLinesCount * 46 + (nVal ? 45 : 20));
-      } else if (mode === "tall") {
-        w = 380;
-        h = Math.max(260, maxLinesCount * 58 + (nVal ? 54 : 30));
-      } else if (mode === "square") {
-        w = 420;
-        h = 340;
-      } else if (mode === "custom") {
-        w = Math.max(260, Math.min(1200, Number(customWidthInput.value) || 640));
-        h = Math.max(110, Math.min(900, Number(customHeightInput.value) || 170));
+        inner = `<polygon points="${pts.join(" ")}" fill="${shape.fill}" stroke="${shape.stroke}" stroke-width="${sw}" />`;
+      } else if (shape.type === "diamond") {
+        const pts = `${w / 2},2 ${w - 2},${h / 2} ${w / 2},${h - 2} 2,${h / 2}`;
+        inner = `<polygon points="${pts}" fill="${shape.fill}" stroke="${shape.stroke}" stroke-width="${sw}" stroke-linejoin="round" />`;
+      } else {
+        inner = `<rect x="0" y="0" width="${w}" height="${h}" rx="${r}" ry="${r}" fill="${shape.fill}" stroke="${shape.stroke}" stroke-width="${sw}" />`;
       }
 
-      if (mode !== "custom") {
-        customWidthInput.value = w;
-        customHeightInput.value = h;
-      }
-
-      currentBoxWidth = w;
-      currentBoxHeight = h;
-
-      stageEl.style.width = `${w}px`;
-      stageEl.style.minHeight = `${h}px`;
-
-      const fontSize = mode === "tall"
-        ? Math.max(20, Math.min(28, Math.floor(320 / Math.max(longestLineLen, 8))))
-        : Math.max(20, Math.min(32, Math.floor(680 / Math.max(longestLineLen, 12))));
-
-      purpleEl.style.fontSize = `${fontSize}px`;
-      whiteEl.style.fontSize = `${fontSize}px`;
-      textsAreaEl.style.minHeight = `${Math.max(85, maxLinesCount * (fontSize * 1.35) + 12)}px`;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block; overflow:visible;">${inner}</svg>`;
     }
 
-    function syncAll() {
-      const pVal = purpleTextInput.value;
-      const wVal = whiteTextInput.value;
-      const nVal = noteTextInput.value.trim();
+    /* ========================================================================
+       RENDER DOM STAGE, LAYERS & INSPECTOR SYNC
+       ======================================================================== */
+    function renderAll() {
+      recomputeBoxSize();
 
-      const hasP = pVal.trim().length > 0;
-      const hasW = wVal.trim().length > 0;
-      const hasN = nVal.length > 0;
+      const pLight = lightenHex(state.purpleBase, 0.45);
+      const pBright = lightenHex(state.purpleBase, 0.72);
+      stageBox.style.setProperty("--grad-p-deep", state.purpleDeep);
+      stageBox.style.setProperty("--grad-p-mid", state.purpleBase);
+      stageBox.style.setProperty("--grad-p-light", pLight);
+      stageBox.style.setProperty("--grad-p-bright", pBright);
 
-      purpleEl.textContent = hasP ? pVal : "";
-      whiteEl.textContent = hasW ? wVal : "";
-      noteEl.textContent = hasN ? nVal : "";
+      stageBox.style.width = `${state.boxWidth}px`;
+      stageBox.style.height = `${state.boxHeight}px`;
+      stageBox.style.borderRadius = `${state.boxRadius}px`;
 
-      purpleEl.classList.toggle("empty", !hasP);
-      whiteEl.classList.toggle("empty", !hasW);
-      noteEl.classList.toggle("empty", !hasN);
-
-      purpleEl.classList.remove("anim-both-purple", "anim-single");
-      whiteEl.classList.remove("anim-both-white", "anim-single");
-
-      if (hasP && hasW) {
-        purpleEl.classList.add("anim-both-purple");
-        whiteEl.classList.add("anim-both-white");
-      } else if (hasP) {
-        purpleEl.classList.add("anim-single");
-      } else if (hasW) {
-        whiteEl.classList.add("anim-single");
+      if (state.boxBgMode === "transparent") {
+        stageBox.style.background = "transparent";
+      } else if (state.boxBgMode === "glass") {
+        stageBox.style.background = rgbaString(state.boxBgColor, 0.62);
+      } else {
+        stageBox.style.background = state.boxBgColor;
       }
 
-      computeBoxDimensions();
+      if (state.boxBorderStyle === "none" || state.boxBorderWidth <= 0) {
+        stageBox.style.border = "none";
+        stageBox.style.outline = "none";
+      } else if (state.boxBorderStyle === "double") {
+        stageBox.style.border = `${Math.max(2, state.boxBorderWidth)}px solid ${state.boxFrameColor}`;
+        stageBox.style.outline = `2px solid ${rgbaString(state.boxFrameColor, 0.45)}`;
+        stageBox.style.outlineOffset = "4px";
+      } else {
+        stageBox.style.border = `${state.boxBorderWidth}px ${state.boxBorderStyle} ${state.boxFrameColor}`;
+        stageBox.style.outline = "none";
+      }
+
+      const has1 = state.text1.trim().length > 0;
+      const has2 = state.text2.trim().length > 0;
+      const hasN = state.note.trim().length > 0;
+
+      text1Inner.textContent = has1 ? state.text1 : "";
+      text2Inner.textContent = has2 ? state.text2 : "";
+      noteInner.textContent = hasN ? state.note : "";
+
+      text1Inner.style.fontSize = `${state.fontSize}px`;
+      text2Inner.style.fontSize = `${state.fontSize}px`;
+
+      text1El.classList.toggle("hidden-item", !has1);
+      text2El.classList.toggle("hidden-item", !has2);
+      noteEl.classList.toggle("hidden-item", !hasN);
+
+      text1Inner.classList.remove("anim-gradient-only", "anim-dual-purple");
+      text2Inner.classList.remove("anim-gradient-only", "anim-dual-white");
+
+      if (has1 && has2) {
+        text1Inner.classList.add("anim-dual-purple");
+        text2Inner.classList.add("anim-dual-white");
+      } else {
+        if (has1) text1Inner.classList.add("anim-gradient-only");
+        if (has2) text2Inner.classList.add("anim-gradient-only");
+      }
+
+      state.shapes.forEach(sh => {
+        const el = document.getElementById(`item-${sh.id}`);
+        if (el) {
+          el.style.opacity = String(sh.opacity);
+          el.innerHTML = buildShapeSvgMarkup(sh);
+        }
+      });
+
+      state.layerOrder.forEach((id, zIndex) => {
+        const el = document.getElementById(`item-${id}`);
+        if (!el) return;
+        const tr = state.transforms[id] || { x: state.boxWidth / 2, y: state.boxHeight / 2, scale: 1, rotate: 0 };
+        el.style.zIndex = String(zIndex + 1);
+        el.style.left = `${tr.x}px`;
+        el.style.top = `${tr.y}px`;
+        el.style.transform = `translate(-50%, -50%) scale(${tr.scale}) rotate(${tr.rotate}deg)`;
+        el.classList.toggle("selected", state.selectedId === id);
+      });
+
+      selectedBadge.textContent = `المحدد: ${getElementLabel(state.selectedId)}`;
+      renderLayersList();
     }
 
-    purpleTextInput.addEventListener("input", syncAll);
-    whiteTextInput.addEventListener("input", syncAll);
-    noteTextInput.addEventListener("input", syncAll);
-    shapeModeSelect.addEventListener("change", syncAll);
-    customWidthInput.addEventListener("input", () => {
-      shapeModeSelect.value = "custom";
-      syncAll();
-    });
-    customHeightInput.addEventListener("input", () => {
-      shapeModeSelect.value = "custom";
-      syncAll();
-    });
-    bgStyleSelect.addEventListener("change", applyStageAppearance);
-    frameStyleSelect.addEventListener("change", applyStageAppearance);
+    function renderLayersList() {
+      layersList.innerHTML = "";
+      layersCountLabel.textContent = `${state.layerOrder.length} طبقات`;
 
-    purpleColorInput.addEventListener("input", () => {
-      applyPurpleHex(purpleColorInput.value);
+      [...state.layerOrder].reverse().forEach(id => {
+        const row = document.createElement("div");
+        row.className = `layer-row ${state.selectedId === id ? "active" : ""}`;
+        row.innerHTML = `
+          <span>${getElementLabel(id)}</span>
+          <div class="layer-row-actions">
+            <button type="button" class="mini-btn" data-act="up" data-id="${id}">↑</button>
+            <button type="button" class="mini-btn" data-act="down" data-id="${id}">↓</button>
+            <button type="button" class="mini-btn" data-act="del" data-id="${id}">✕</button>
+          </div>
+        `;
+        row.addEventListener("click", (e) => {
+          const actBtn = e.target.closest(".mini-btn");
+          if (actBtn) {
+            e.stopPropagation();
+            handleLayerAction(actBtn.dataset.id, actBtn.dataset.act);
+            return;
+          }
+          selectElement(id);
+        });
+        layersList.appendChild(row);
+      });
+    }
+
+    function handleLayerAction(id, action) {
+      const idx = state.layerOrder.indexOf(id);
+      if (idx === -1) return;
+
+      if (action === "up" && idx < state.layerOrder.length - 1) {
+        [state.layerOrder[idx], state.layerOrder[idx + 1]] = [state.layerOrder[idx + 1], state.layerOrder[idx]];
+      } else if (action === "down" && idx > 0) {
+        [state.layerOrder[idx], state.layerOrder[idx - 1]] = [state.layerOrder[idx - 1], state.layerOrder[idx]];
+      } else if (action === "del") {
+        const sh = getShapeById(id);
+        if (sh) {
+          state.shapes = state.shapes.filter(s => s.id !== id);
+          state.layerOrder.splice(idx, 1);
+          const domEl = document.getElementById(`item-${id}`);
+          if (domEl) domEl.remove();
+          if (state.selectedId === id) {
+            state.selectedId = "text1";
+          }
+        } else if (id === "text1") {
+          state.text1 = "";
+          text1Input.value = "";
+        } else if (id === "text2") {
+          state.text2 = "";
+          text2Input.value = "";
+        } else if (id === "note") {
+          state.note = "";
+          noteInput.value = "";
+        }
+      }
+
+      syncInspectorToSelection();
+      renderAll();
+    }
+
+    function selectElement(id) {
+      state.selectedId = id;
+      syncInspectorToSelection();
+      renderAll();
+    }
+
+    function syncInspectorToSelection() {
+      const tr = state.transforms[state.selectedId] || { x: state.boxWidth / 2, y: state.boxHeight / 2, scale: 1, rotate: 0 };
+      elPosX.value = Math.round(tr.x);
+      elPosY.value = Math.round(tr.y);
+      elScaleInput.value = Math.round(tr.scale * 100);
+      elScaleVal.textContent = `${Math.round(tr.scale * 100)}%`;
+      elRotateInput.value = Math.round(tr.rotate);
+      elRotateVal.textContent = `${Math.round(tr.rotate)}°`;
+      elFontSizeInput.value = state.fontSize;
+
+      const sh = getShapeById(state.selectedId);
+      if (sh) {
+        shapeFillColor.value = sh.fill;
+        shapeStrokeColor.value = sh.stroke;
+        shapeWidthInput.value = sh.width;
+        shapeHeightInput.value = sh.height;
+        shapeRadiusInput.value = sh.radius;
+        shapeStrokeWidthInput.value = sh.strokeWidth;
+        shapeOpacityInput.value = Math.round(sh.opacity * 100);
+        shapeOpacityVal.textContent = `${Math.round(sh.opacity * 100)}%`;
+      }
+    }
+
+    /* ========================================================================
+       POINTER DRAGGING & 9-DIRECTION SNAP ALIGNMENT
+       ======================================================================== */
+    function bindDragEvents(el, id) {
+      let dragging = false;
+      let startClientX = 0;
+      let startClientY = 0;
+      let origX = 0;
+      let origY = 0;
+
+      el.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        selectElement(id);
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        const tr = state.transforms[id] || { x: state.boxWidth / 2, y: state.boxHeight / 2, scale: 1, rotate: 0 };
+        origX = tr.x;
+        origY = tr.y;
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startClientX;
+        const dy = e.clientY - startClientY;
+        const tr = state.transforms[id];
+        tr.x = Math.max(0, Math.min(state.boxWidth, Math.round(origX + dx)));
+        tr.y = Math.max(0, Math.min(state.boxHeight, Math.round(origY + dy)));
+        elPosX.value = tr.x;
+        elPosY.value = tr.y;
+        renderAll();
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+
+      el.addEventListener("pointerup", stopDrag);
+      el.addEventListener("pointercancel", stopDrag);
+    }
+
+    [text1El, text2El, noteEl].forEach(el => {
+      bindDragEvents(el, el.dataset.id);
     });
 
-    clearBtn.addEventListener("click", () => {
-      purpleTextInput.value = "";
-      whiteTextInput.value = "";
-      noteTextInput.value = "";
-      syncAll();
-      statusText.textContent = "تم تفريغ الحقول";
+    document.getElementById("snapPad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".snap-btn");
+      if (!btn) return;
+      const pos = btn.dataset.pos;
+      const tr = state.transforms[state.selectedId];
+      if (!tr) return;
+
+      const marginX = Math.min(72, Math.round(state.boxWidth * 0.16));
+      const marginY = Math.min(48, Math.round(state.boxHeight * 0.18));
+
+      const [v, h] = pos.includes("-") ? pos.split("-") : ["center", "center"];
+      if (h === "right") tr.x = state.boxWidth - marginX;
+      else if (h === "left") tr.x = marginX;
+      else tr.x = Math.round(state.boxWidth / 2);
+
+      if (v === "top") tr.y = marginY;
+      else if (v === "bottom") tr.y = state.boxHeight - marginY;
+      else tr.y = Math.round(state.boxHeight / 2);
+
+      syncInspectorToSelection();
+      renderAll();
     });
 
-    function drawRoundedRect(ctx, x, y, w, h, r) {
+    /* ========================================================================
+       CONTROL EVENT LISTENERS
+       ======================================================================== */
+    text1Input.addEventListener("input", () => { state.text1 = text1Input.value; renderAll(); });
+    text2Input.addEventListener("input", () => { state.text2 = text2Input.value; renderAll(); });
+    noteInput.addEventListener("input", () => { state.note = noteInput.value; renderAll(); });
+    purpleBaseColor.addEventListener("input", () => { state.purpleBase = purpleBaseColor.value; renderAll(); });
+    purpleDeepColor.addEventListener("input", () => { state.purpleDeep = purpleDeepColor.value; renderAll(); });
+
+    boxShapePreset.addEventListener("change", () => { state.boxPreset = boxShapePreset.value; renderAll(); });
+    boxWidthInput.addEventListener("input", () => { state.boxPreset = "custom"; boxShapePreset.value = "custom"; renderAll(); });
+    boxHeightInput.addEventListener("input", () => { state.boxPreset = "custom"; boxShapePreset.value = "custom"; renderAll(); });
+    boxCornerRadius.addEventListener("input", () => { state.boxRadius = Math.max(0, Number(boxCornerRadius.value) || 0); renderAll(); });
+    boxBgMode.addEventListener("change", () => { state.boxBgMode = boxBgMode.value; renderAll(); });
+    boxBgColor.addEventListener("input", () => { state.boxBgColor = boxBgColor.value; renderAll(); });
+    boxBorderStyle.addEventListener("change", () => { state.boxBorderStyle = boxBorderStyle.value; renderAll(); });
+    boxFrameColor.addEventListener("input", () => { state.boxFrameColor = boxFrameColor.value; renderAll(); });
+    boxBorderWidth.addEventListener("input", () => { state.boxBorderWidth = Math.max(0, Number(boxBorderWidth.value) || 0); renderAll(); });
+
+    function updateSelectedShape(mutator) {
+      const sh = getShapeById(state.selectedId);
+      if (!sh) return;
+      mutator(sh);
+      renderAll();
+    }
+
+    shapeFillColor.addEventListener("input", () => updateSelectedShape(s => { s.fill = shapeFillColor.value; }));
+    shapeStrokeColor.addEventListener("input", () => updateSelectedShape(s => { s.stroke = shapeStrokeColor.value; }));
+    shapeWidthInput.addEventListener("input", () => updateSelectedShape(s => { s.width = Math.max(8, Number(shapeWidthInput.value) || 40); }));
+    shapeHeightInput.addEventListener("input", () => updateSelectedShape(s => { s.height = Math.max(4, Number(shapeHeightInput.value) || 40); }));
+    shapeRadiusInput.addEventListener("input", () => updateSelectedShape(s => { s.radius = Math.max(0, Number(shapeRadiusInput.value) || 0); }));
+    shapeStrokeWidthInput.addEventListener("input", () => updateSelectedShape(s => { s.strokeWidth = Math.max(0, Number(shapeStrokeWidthInput.value) || 0); }));
+    shapeOpacityInput.addEventListener("input", () => {
+      const pct = Number(shapeOpacityInput.value) || 100;
+      shapeOpacityVal.textContent = `${pct}%`;
+      updateSelectedShape(s => { s.opacity = pct / 100; });
+    });
+
+    elPosX.addEventListener("input", () => {
+      const tr = state.transforms[state.selectedId];
+      if (tr) { tr.x = Number(elPosX.value) || 0; renderAll(); }
+    });
+    elPosY.addEventListener("input", () => {
+      const tr = state.transforms[state.selectedId];
+      if (tr) { tr.y = Number(elPosY.value) || 0; renderAll(); }
+    });
+    elScaleInput.addEventListener("input", () => {
+      const pct = Number(elScaleInput.value) || 100;
+      elScaleVal.textContent = `${pct}%`;
+      const tr = state.transforms[state.selectedId];
+      if (tr) { tr.scale = pct / 100; renderAll(); }
+    });
+    elRotateInput.addEventListener("input", () => {
+      const deg = Number(elRotateInput.value) || 0;
+      elRotateVal.textContent = `${deg}°`;
+      const tr = state.transforms[state.selectedId];
+      if (tr) { tr.rotate = deg; renderAll(); }
+    });
+    elFontSizeInput.addEventListener("input", () => {
+      state.fontSize = Math.max(14, Math.min(120, Number(elFontSizeInput.value) || 30));
+      renderAll();
+    });
+
+    document.querySelectorAll("[data-add-shape]").forEach(btn => {
+      btn.addEventListener("click", () => addCustomShape(btn.dataset.addShape));
+    });
+    document.getElementById("quickAddPillBtn").addEventListener("click", () => addCustomShape("pill"));
+
+    document.getElementById("bringFwdBtn").addEventListener("click", () => handleLayerAction(state.selectedId, "up"));
+    document.getElementById("sendBwdBtn").addEventListener("click", () => handleLayerAction(state.selectedId, "down"));
+    document.getElementById("delSelectedBtn").addEventListener("click", () => handleLayerAction(state.selectedId, "del"));
+
+    document.getElementById("clearTextsDrawerBtn").addEventListener("click", () => {
+      state.text1 = "";
+      state.text2 = "";
+      state.note = "";
+      text1Input.value = "";
+      text2Input.value = "";
+      noteInput.value = "";
+      renderAll();
+      setDrawerOpen(false);
+    });
+
+    document.getElementById("clearShapesDrawerBtn").addEventListener("click", () => {
+      state.shapes.forEach(s => {
+        const el = document.getElementById(`item-${s.id}`);
+        if (el) el.remove();
+      });
+      state.shapes = [];
+      state.layerOrder = state.layerOrder.filter(id => !id.startsWith("shape-"));
+      if (state.selectedId.startsWith("shape-")) state.selectedId = "text1";
+      syncInspectorToSelection();
+      renderAll();
+      setDrawerOpen(false);
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        if (p === "bio-follow") {
+          state.text1 = "رابط الدعم بالبايو";
+          state.text2 = "سوّ فولو لاهنت";
+          state.note = "";
+          state.boxPreset = "smart";
+          state.boxBgMode = "solid";
+        } else if (p === "vertical-pill") {
+          state.text1 = "دعم\nالبث";
+          state.text2 = "";
+          state.note = "البايو";
+          state.boxPreset = "vertical-pill";
+          state.boxRadius = 60;
+        } else if (p === "single-title") {
+          state.text1 = "كل دولارين = دقيقتين\nكل دولار = دقيقة";
+          state.text2 = "";
+          state.note = "شكراً لدعمكم";
+          state.boxPreset = "smart";
+        } else if (p === "clean-frame") {
+          state.text1 = "";
+          state.text2 = "";
+          state.note = "";
+          state.boxPreset = "square";
+          if (state.shapes.length === 0) addCustomShape("pill");
+        }
+        text1Input.value = state.text1;
+        text2Input.value = state.text2;
+        noteInput.value = state.note;
+        boxShapePreset.value = state.boxPreset;
+        boxCornerRadius.value = state.boxRadius;
+        boxBgMode.value = state.boxBgMode;
+        renderAll();
+        setDrawerOpen(false);
+      });
+    });
+
+    /* ========================================================================
+       CRISP CANVAS RENDERER FOR PNG & HIGH-BITRATE WEBM EXPORT (NO HAZE)
+       ======================================================================== */
+    function traceRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.max(0, Math.min(r, w / 2, h / 2));
       ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
       ctx.closePath();
     }
 
-    function drawMultilineBlock(ctx, text, centerX, centerY, lineHeight, fillStyle) {
-      const lines = text.split("\n");
-      const totalHeight = lines.length * lineHeight;
-      const startY = centerY - totalHeight / 2 + lineHeight / 2;
+    function drawCanvasShape(ctx, sh) {
+      const w = Math.max(8, sh.width);
+      const h = Math.max(4, sh.height);
+      const r = sh.type === "circle"
+        ? Math.min(w, h) / 2
+        : Math.min(sh.radius, w / 2, h / 2);
 
-      ctx.fillStyle = fillStyle;
-      lines.forEach((line, idx) => {
-        ctx.fillText(line, centerX, startY + idx * lineHeight);
-      });
+      ctx.save();
+      ctx.globalAlpha = sh.opacity;
+      ctx.shadowBlur = 0;
+
+      if (sh.type === "star") {
+        const cx = w / 2;
+        const cy = h / 2;
+        const outerR = Math.min(w, h) / 2;
+        const innerR = outerR * 0.44;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? outerR : innerR;
+          const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+          const px = cx + Math.cos(angle) * rad;
+          const py = cy + Math.sin(angle) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      } else if (sh.type === "diamond") {
+        ctx.beginPath();
+        ctx.moveTo(w / 2, 2);
+        ctx.lineTo(w - 2, h / 2);
+        ctx.lineTo(w / 2, h - 2);
+        ctx.lineTo(2, h / 2);
+        ctx.closePath();
+      } else {
+        traceRoundedRect(ctx, 0, 0, w, h, r);
+      }
+
+      ctx.fillStyle = sh.fill;
+      ctx.fill();
+
+      if (sh.strokeWidth > 0) {
+        ctx.strokeStyle = sh.stroke;
+        ctx.lineWidth = sh.strokeWidth;
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
-    function drawScene(ctx, width, height, elapsedMs) {
-      const cycle = (elapsedMs % 8000) / 8000;
-      const wave = (Math.sin((elapsedMs / 3500) * Math.PI * 2) + 1) / 2;
+    function renderExportFrame(ctx, elapsedMs) {
+      const scale = state.exportScale;
+      const pad = 16;
+      const boxX = pad * scale;
+      const boxY = pad * scale;
+      const boxW = state.boxWidth * scale;
+      const boxH = state.boxHeight * scale;
 
-      ctx.clearRect(0, 0, width, height);
-
-      const baseHex = purpleColorInput.value || "#8461e5";
-      const pDeep = mixHex(baseHex, 0.45);
-      const pMid = mixHex(baseHex, 1.05);
-      const pLight = mixHex(baseHex, 1.65);
-
-      const pad = 24;
-      const boxX = pad;
-      const boxY = pad;
-      const boxW = width - pad * 2;
-      const boxH = height - pad * 2;
-      const bgMode = bgStyleSelect.value;
-      const frameMode = frameStyleSelect.value;
-
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       ctx.save();
       ctx.shadowBlur = 0;
 
-      if (bgMode === "glass") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
-        ctx.fillStyle = "rgba(20, 18, 34, 0.62)";
-        ctx.fill();
-      } else if (bgMode === "dark") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
-        const bgGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-        bgGrad.addColorStop(0, "rgba(16, 15, 25, 0.96)");
-        bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.92)");
-        ctx.fillStyle = bgGrad;
+      // Box background
+      if (state.boxBgMode !== "transparent") {
+        traceRoundedRect(ctx, boxX, boxY, boxW, boxH, state.boxRadius * scale);
+        ctx.fillStyle = state.boxBgMode === "glass"
+          ? rgbaString(state.boxBgColor, 0.62)
+          : state.boxBgColor;
         ctx.fill();
       }
 
-      if (frameMode === "purple") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
-        ctx.strokeStyle = pLight;
-        ctx.lineWidth = 4;
+      // Box border
+      if (state.boxBorderStyle !== "none" && state.boxBorderWidth > 0) {
+        traceRoundedRect(ctx, boxX, boxY, boxW, boxH, state.boxRadius * scale);
+        ctx.strokeStyle = state.boxFrameColor;
+        ctx.lineWidth = state.boxBorderWidth * scale;
+        ctx.setLineDash(state.boxBorderStyle === "dashed" ? [14 * scale, 9 * scale] : []);
         ctx.stroke();
-      } else if (frameMode === "glass") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-      } else if (frameMode === "double") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
-        ctx.strokeStyle = pLight;
-        ctx.lineWidth = 3.5;
-        ctx.stroke();
+        ctx.setLineDash([]);
 
-        drawRoundedRect(ctx, boxX - 8, boxY - 8, boxW + 16, boxH + 16, 38);
-        ctx.strokeStyle = "rgba(132, 97, 229, 0.55)";
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
+        if (state.boxBorderStyle === "double") {
+          const inset = 6 * scale;
+          traceRoundedRect(ctx, boxX + inset, boxY + inset, boxW - inset * 2, boxH - inset * 2, Math.max(0, (state.boxRadius - 5) * scale));
+          ctx.stroke();
+        }
       }
-      ctx.restore();
 
-      const pText = purpleTextInput.value;
-      const wText = whiteTextInput.value;
-      const nText = noteTextInput.value.trim();
-
-      const hasP = pText.trim().length > 0;
-      const hasW = wText.trim().length > 0;
-      const hasN = nText.length > 0;
-
-      ctx.save();
-      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
+      // Clip inside box
+      traceRoundedRect(ctx, boxX, boxY, boxW, boxH, state.boxRadius * scale);
       ctx.clip();
 
-      const footerZoneH = hasN ? 74 : 0;
-      const textZoneTop = boxY + 16;
-      const textZoneBottom = boxY + boxH - footerZoneH - 12;
-      const textCenterY = (textZoneTop + textZoneBottom) / 2;
+      const has1 = state.text1.trim().length > 0;
+      const has2 = state.text2.trim().length > 0;
+      const hasN = state.note.trim().length > 0;
+      const cycle = (elapsedMs % 8000) / 8000;
+      const wave = (Math.sin((elapsedMs / 3400) * Math.PI * 2) + 1) / 2;
 
-      if (hasP || hasW) {
-        let pOpacity = 1;
-        let pOffsetX = 0;
-        let pScale = 1;
+      let alpha1 = 1;
+      let alpha2 = 1;
+      if (has1 && has2) {
+        alpha1 = (cycle > 0.40 && cycle < 0.91) ? 0 : 1;
+        alpha2 = (cycle >= 0.43 && cycle <= 0.88) ? 1 : 0;
+      }
 
-        let wOpacity = 1;
-        let wOffsetX = 0;
-        let wScale = 1;
+      const pLight = lightenHex(state.purpleBase, 0.45);
 
-        if (hasP && hasW) {
-          if (cycle > 0.38 && cycle <= 0.46) {
-            const t = (cycle - 0.38) / 0.08;
-            pOpacity = 1 - t;
-            pOffsetX = 110 * t;
-            pScale = 1 - 0.05 * t;
-          } else if (cycle > 0.46 && cycle < 0.92) {
-            pOpacity = 0;
-            pOffsetX = -110;
-            pScale = 0.95;
-          } else if (cycle >= 0.92) {
-            const t = (cycle - 0.92) / 0.08;
-            pOpacity = t;
-            pOffsetX = -110 * (1 - t);
-            pScale = 0.95 + 0.05 * t;
-          }
-
-          wOpacity = 0;
-          wOffsetX = -110;
-          wScale = 0.95;
-
-          if (cycle > 0.42 && cycle <= 0.50) {
-            const t = (cycle - 0.42) / 0.08;
-            wOpacity = t;
-            wOffsetX = -110 * (1 - t);
-            wScale = 0.95 + 0.05 * t;
-          } else if (cycle > 0.50 && cycle <= 0.88) {
-            wOpacity = 1;
-            wOffsetX = 0;
-            wScale = 1;
-          } else if (cycle > 0.88 && cycle <= 0.96) {
-            const t = (cycle - 0.88) / 0.08;
-            wOpacity = 1 - t;
-            wOffsetX = 110 * t;
-            wScale = 1 - 0.05 * t;
-          }
-        }
-
-        const allLines = [
-          ...(hasP ? pText.split("\n") : []),
-          ...(hasW ? wText.split("\n") : [])
-        ];
-        const longestLen = allLines.reduce((m, l) => Math.max(m, l.trim().length), 10);
-        const fontPx = Math.max(36, Math.min(72, Math.floor((boxW * 1.45) / longestLen)));
-        const lineHeight = Math.round(fontPx * 1.25);
+      state.layerOrder.forEach(id => {
+        const tr = state.transforms[id] || { x: state.boxWidth / 2, y: state.boxHeight / 2, scale: 1, rotate: 0 };
+        const px = boxX + tr.x * scale;
+        const py = boxY + tr.y * scale;
 
         ctx.save();
-        ctx.translate(width / 2, textCenterY);
-        ctx.font = `900 ${fontPx}px Cairo, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.translate(px, py);
+        ctx.rotate((tr.rotate * Math.PI) / 180);
+        ctx.scale(tr.scale * scale, tr.scale * scale);
         ctx.shadowBlur = 0;
 
-        if (hasP && pOpacity > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = pOpacity;
-          ctx.translate(pOffsetX, 0);
-          ctx.scale(pScale, pScale);
-          const gradP = ctx.createLinearGradient(-boxW * 0.45 + wave * 260, -40, boxW * 0.45 + wave * 260, 40);
-          gradP.addColorStop(0, pDeep);
-          gradP.addColorStop(0.5, pLight);
-          gradP.addColorStop(1, pMid);
-          drawMultilineBlock(ctx, pText, 0, 0, lineHeight, gradP);
-          ctx.restore();
-        }
-
-        if (hasW && wOpacity > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = wOpacity;
-          ctx.translate(wOffsetX, 0);
-          ctx.scale(wScale, wScale);
-          const gradW = ctx.createLinearGradient(-boxW * 0.45 + wave * 260, -40, boxW * 0.45 + wave * 260, 40);
-          gradW.addColorStop(0, "#cbd5e1");
-          gradW.addColorStop(0.5, "#ffffff");
-          gradW.addColorStop(1, "#e2e8f0");
-          drawMultilineBlock(ctx, wText, 0, 0, lineHeight, gradW);
-          ctx.restore();
+        const sh = getShapeById(id);
+        if (sh) {
+          ctx.translate(-sh.width / 2, -sh.height / 2);
+          drawCanvasShape(ctx, sh);
+        } else if (id === "text1" && has1 && alpha1 > 0) {
+          ctx.globalAlpha = alpha1;
+          const lines = state.text1.split("\n");
+          const lh = state.fontSize * 1.3;
+          const grad = ctx.createLinearGradient(-180 + wave * 140, -30, 180 + wave * 140, 30);
+          grad.addColorStop(0, state.purpleDeep);
+          grad.addColorStop(0.5, pLight);
+          grad.addColorStop(1, state.purpleBase);
+          ctx.font = `900 ${state.fontSize}px Cairo, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = grad;
+          lines.forEach((line, i) => {
+            ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * lh);
+          });
+        } else if (id === "text2" && has2 && alpha2 > 0) {
+          ctx.globalAlpha = alpha2;
+          const lines = state.text2.split("\n");
+          const lh = state.fontSize * 1.3;
+          const grad = ctx.createLinearGradient(-180 + wave * 140, -30, 180 + wave * 140, 30);
+          grad.addColorStop(0, "#94a3b8");
+          grad.addColorStop(0.5, "#ffffff");
+          grad.addColorStop(1, "#e2e8f0");
+          ctx.font = `900 ${state.fontSize}px Cairo, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = grad;
+          lines.forEach((line, i) => {
+            ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * lh);
+          });
+        } else if (id === "note" && hasN) {
+          ctx.font = "800 12px Cairo, sans-serif";
+          const tw = ctx.measureText(state.note).width;
+          const pw = tw + 28;
+          const ph = 26;
+          traceRoundedRect(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2);
+          ctx.fillStyle = "rgba(13, 11, 22, 0.88)";
+          ctx.fill();
+          ctx.strokeStyle = rgbaString(pLight, 0.55);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = "#f3e8ff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(state.note, 0, 1);
         }
 
         ctx.restore();
-      }
-
-      if (hasN) {
-        const footerTopY = boxY + boxH - footerZoneH;
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(boxX + 44, footerTopY);
-        ctx.lineTo(boxX + boxW - 44, footerTopY);
-        ctx.strokeStyle = "rgba(196, 181, 253, 0.25)";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.font = "800 26px Cairo, sans-serif";
-        ctx.fillStyle = "#e9d5ff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(`✦  ${nText}`, width / 2, footerTopY + footerZoneH / 2 + 2);
-        ctx.restore();
-      }
+      });
 
       ctx.restore();
     }
 
-    function getExportSize() {
-      const scale = 2;
-      return {
-        w: currentBoxWidth * scale + 48,
-        h: currentBoxHeight * scale + 48
-      };
+    function createExportCanvas() {
+      const scale = state.exportScale;
+      const pad = 16;
+      const canvas = document.createElement("canvas");
+      canvas.width = (state.boxWidth + pad * 2) * scale;
+      canvas.height = (state.boxHeight + pad * 2) * scale;
+      return canvas;
     }
 
-    pngBtn.addEventListener("click", () => {
-      const { w, h } = getExportSize();
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d", { alpha: true });
-      drawScene(ctx, canvas.width, canvas.height, 0);
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "yms-overlay-sharp.png";
-      a.click();
-      statusText.textContent = "تم حفظ لقطة PNG صافية!";
-    });
-
-    recordBtn.addEventListener("click", async () => {
-      const { w, h } = getExportSize();
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d", { alpha: true });
-
-      const stream = canvas.captureStream(60);
-      const mimeCandidates = [
-        "video/webm;codecs=vp9",
-        "video/webm;codecs=vp8",
-        "video/webm"
-      ];
-      const mimeType = mimeCandidates.find(type => MediaRecorder.isTypeSupported(type)) || "video/webm";
-
-      const recorder = new MediaRecorder(stream, {
-        mimeType,
-        videoBitsPerSecond: 12000000
-      });
-      const chunks = [];
-
-      recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data);
-      };
-
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mimeType });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "yms-animated-overlay-sharp.webm";
-        a.click();
-        URL.revokeObjectURL(url);
-        recordBtn.disabled = false;
-        statusText.textContent = "تم تحميل الفيديو الصافي بنجاح!";
-      };
-
-      const totalSeconds = Math.max(4, Math.min(30, Number(durationInput.value) || 8));
-      const totalMs = totalSeconds * 1000;
-      const startTime = performance.now();
-
-      recordBtn.disabled = true;
-      statusText.textContent = `جاري تسجيل الفيديو الصافي (${totalSeconds} ث)...`;
-      recorder.start();
-
-      function renderFrame(now) {
-        const elapsed = now - startTime;
-        drawScene(ctx, canvas.width, canvas.height, elapsed);
-
-        if (elapsed < totalMs) {
-          requestAnimationFrame(renderFrame);
-        } else {
-          recorder.stop();
-        }
+    document.getElementById("exportPngBtn").addEventListener("click", () => {
+      try {
+        const canvas = createExportCanvas();
+        const ctx = canvas.getContext("2d", { alpha: true });
+        renderExportFrame(ctx, 0);
+        const link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = "yms-studio-overlay.png";
+        link.click();
+        statusLine.textContent = "تم حفظ صورة PNG شفافة عالية الوضوح";
+      } catch (err) {
+        statusLine.textContent = "تعذر تصدير الصورة";
       }
-
-      requestAnimationFrame(renderFrame);
     });
 
-    applyPurpleHex("#8461e5");
-    applyStageAppearance();
-    syncAll();
+    const exportVideoBtn = document.getElementById("exportVideoBtn");
+    exportVideoBtn.addEventListener("click", () => {
+      try {
+        const canvas = createExportCanvas();
+        const ctx = canvas.getContext("2d", { alpha: true });
+        const stream = canvas.captureStream(60);
+
+        const mimeCandidates = [
+          "video/webm;codecs=vp9",
+          "video/webm;codecs=vp8",
+          "video/webm"
+        ];
+        const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || "video/webm";
+        const recorder = new MediaRecorder(stream, {
+          mimeType,
+          videoBitsPerSecond: 14000000
+        });
+        const chunks = [];
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "yms-studio-video.webm";
+          link.click();
+          URL.revokeObjectURL(url);
+          exportVideoBtn.disabled = false;
+          statusLine.textContent = "تم تصدير الفيديو الصافي بنجاح";
+        };
+
+        const sec = Math.max(3, Math.min(30, Number(document.getElementById("durationInput").value) || 8));
+        const totalMs = sec * 1000;
+        const start = performance.now();
+
+        exportVideoBtn.disabled = true;
+        statusLine.textContent = `جاري تسجيل الفيديو (${sec} ث)...`;
+        recorder.start();
+
+        function loop(now) {
+          const elapsed = now - start;
+          renderExportFrame(ctx, elapsed);
+          if (elapsed < totalMs) {
+            requestAnimationFrame(loop);
+          } else {
+            recorder.stop();
+          }
+        }
+        requestAnimationFrame(loop);
+      } catch (err) {
+        exportVideoBtn.disabled = false;
+        statusLine.textContent = "تعذر تسجيل الفيديو في هذا المتصفح";
+      }
+    });
+
+    document.getElementById("durationInput").addEventListener("input", (e) => {
+      state.durationSec = Math.max(3, Math.min(30, Number(e.target.value) || 8));
+    });
+
+    document.getElementById("scaleFactorInput").addEventListener("change", (e) => {
+      state.exportScale = Number(e.target.value) || 2;
+    });
+
+    /* ========================================================================
+       INITIALIZE WORKSPACE
+       ======================================================================== */
+    text1Input.value = state.text1;
+    text2Input.value = state.text2;
+    noteInput.value = state.note;
+    syncInspectorToSelection();
+    renderAll();
   </script>
 </body>
 </html>
+```
