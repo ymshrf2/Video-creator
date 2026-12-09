@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو تحويل النص إلى فيديو شفاف - YMS</title>
+  <title>استوديو تحويل النص إلى فيديو عالي الجودة - YMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -339,8 +339,8 @@
 <body>
   <div class="app-card">
     <div class="header">
-      <h1>مُعاينة وتحويل النص المتحرك إلى فيديو شفاف</h1>
-      <span class="badge">مقصوص على قد الإطار</span>
+      <h1>مُعاينة وتحويل النص المتحرك إلى فيديو عالي الجودة</h1>
+      <span class="badge">دقة مضاعفة 2x • بت ريت عالٍ</span>
     </div>
 
     <div class="preview-box">
@@ -393,7 +393,8 @@
 
     <div class="actions">
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="recordBtn">تصدير فيديو شفاف الآن</button>
+        <button class="btn btn-primary" id="recordBtn">تصدير فيديو عالي الجودة</button>
+        <button class="btn btn-secondary" id="pngBtn">حفظ لقطة PNG شفافة</button>
         <button class="btn btn-secondary" id="resetBtn">إعادة الضبط</button>
       </div>
       <div class="status" id="statusText">جاهز للمعاينة والتصدير</div>
@@ -411,6 +412,7 @@
     const purpleColorInput = document.getElementById("purpleColorInput");
     const durationInput = document.getElementById("durationInput");
     const recordBtn = document.getElementById("recordBtn");
+    const pngBtn = document.getElementById("pngBtn");
     const resetBtn = document.getElementById("resetBtn");
     const statusText = document.getElementById("statusText");
 
@@ -475,18 +477,191 @@
       statusText.textContent = "تمت إعادة الضبط";
     });
 
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawScene(ctx, width, height, elapsedMs) {
+      const cycle = (elapsedMs % 8000) / 8000;
+      const wave = (Math.sin((elapsedMs / 3500) * Math.PI * 2) + 1) / 2;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const baseHex = purpleColorInput.value || "#8461e5";
+      const pDeep = mixHex(baseHex, 0.45);
+      const pMid = mixHex(baseHex, 1.05);
+      const pLight = mixHex(baseHex, 1.65);
+
+      const pad = 28;
+      const boxX = pad;
+      const boxY = pad;
+      const boxW = width - pad * 2;
+      const boxH = height - pad * 2;
+      const bgMode = bgStyleSelect.value;
+      const frameMode = frameStyleSelect.value;
+
+      ctx.save();
+      if (bgMode === "glass") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.fill();
+      } else if (bgMode === "dark") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        const bgGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+        bgGrad.addColorStop(0, "rgba(16, 15, 25, 0.95)");
+        bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.89)");
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+      }
+
+      if (frameMode === "purple") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        ctx.strokeStyle = pLight;
+        ctx.lineWidth = 4.5;
+        ctx.shadowColor = pMid;
+        ctx.shadowBlur = 18;
+        ctx.stroke();
+      } else if (frameMode === "glass") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = pMid;
+        ctx.shadowBlur = 16;
+        ctx.stroke();
+      } else if (frameMode === "double") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        ctx.strokeStyle = pLight;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, boxX - 10, boxY - 10, boxW + 20, boxH + 20, 42);
+        ctx.strokeStyle = "rgba(132, 97, 229, 0.5)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      let pOpacity = 1;
+      let pOffsetX = 0;
+      let pScale = 1;
+
+      if (cycle > 0.38 && cycle <= 0.46) {
+        const t = (cycle - 0.38) / 0.08;
+        pOpacity = 1 - t;
+        pOffsetX = 120 * t;
+        pScale = 1 - 0.08 * t;
+      } else if (cycle > 0.46 && cycle < 0.92) {
+        pOpacity = 0;
+        pOffsetX = -120;
+        pScale = 0.92;
+      } else if (cycle >= 0.92) {
+        const t = (cycle - 0.92) / 0.08;
+        pOpacity = t;
+        pOffsetX = -120 * (1 - t);
+        pScale = 0.92 + 0.08 * t;
+      }
+
+      let wOpacity = 0;
+      let wOffsetX = -120;
+      let wScale = 0.92;
+
+      if (cycle > 0.42 && cycle <= 0.50) {
+        const t = (cycle - 0.42) / 0.08;
+        wOpacity = t;
+        wOffsetX = -120 * (1 - t);
+        wScale = 0.92 + 0.08 * t;
+      } else if (cycle > 0.50 && cycle <= 0.88) {
+        wOpacity = 1;
+        wOffsetX = 0;
+        wScale = 1;
+      } else if (cycle > 0.88 && cycle <= 0.96) {
+        const t = (cycle - 0.88) / 0.08;
+        wOpacity = 1 - t;
+        wOffsetX = 120 * t;
+        wScale = 1 - 0.08 * t;
+      }
+
+      ctx.save();
+      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+      ctx.clip();
+
+      ctx.translate(width / 2, height / 2);
+      ctx.font = "900 84px Cairo, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      if (pOpacity > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = pOpacity;
+        ctx.translate(pOffsetX, 0);
+        ctx.scale(pScale, pScale);
+        const gradP = ctx.createLinearGradient(-480 + wave * 360, -60, 480 + wave * 360, 60);
+        gradP.addColorStop(0, pDeep);
+        gradP.addColorStop(0.5, pLight);
+        gradP.addColorStop(1, pMid);
+        ctx.fillStyle = gradP;
+        ctx.shadowColor = pMid;
+        ctx.shadowBlur = 22;
+        ctx.fillText(purpleEl.textContent, 0, 0);
+        ctx.restore();
+      }
+
+      if (wOpacity > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = wOpacity;
+        ctx.translate(wOffsetX, 0);
+        ctx.scale(wScale, wScale);
+        const gradW = ctx.createLinearGradient(-480 + wave * 360, -60, 480 + wave * 360, 60);
+        gradW.addColorStop(0, "#cbd5e1");
+        gradW.addColorStop(0.5, "#ffffff");
+        gradW.addColorStop(1, "#e2e8f0");
+        ctx.fillStyle = gradW;
+        ctx.shadowColor = "rgba(255,255,255,0.45)";
+        ctx.shadowBlur = 18;
+        ctx.fillText(whiteEl.textContent, 0, 0);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    pngBtn.addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1800;
+      canvas.height = 440;
+      const ctx = canvas.getContext("2d", { alpha: true });
+      drawScene(ctx, canvas.width, canvas.height, 0);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "yms-overlay-hq.png";
+      a.click();
+      statusText.textContent = "تم حفظ لقطة PNG عالية الجودة!";
+    });
+
     recordBtn.addEventListener("click", async () => {
       const canvas = document.createElement("canvas");
-      canvas.width = 900;
-      canvas.height = 220;
+      canvas.width = 1800;
+      canvas.height = 440;
       const ctx = canvas.getContext("2d", { alpha: true });
 
       const stream = canvas.captureStream(60);
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-        ? "video/webm;codecs=vp9"
-        : "video/webm";
+      const mimeCandidates = [
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm"
+      ];
+      const mimeType = mimeCandidates.find(type => MediaRecorder.isTypeSupported(type)) || "video/webm";
 
-      const recorder = new MediaRecorder(stream, { mimeType });
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: 10000000
+      });
       const chunks = [];
 
       recorder.ondataavailable = (e) => {
@@ -498,11 +673,11 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "yms-animated-overlay.webm";
+        a.download = "yms-animated-overlay-hq.webm";
         a.click();
         URL.revokeObjectURL(url);
         recordBtn.disabled = false;
-        statusText.textContent = "تم تحميل الفيديو الشفاف المقصوص بنجاح!";
+        statusText.textContent = "تم تحميل الفيديو بجودة عالية!";
       };
 
       const totalSeconds = Math.max(4, Math.min(30, Number(durationInput.value) || 8));
@@ -510,163 +685,12 @@
       const startTime = performance.now();
 
       recordBtn.disabled = true;
-      statusText.textContent = `جاري تسجيل الفيديو الشفاف (${totalSeconds} ث)...`;
+      statusText.textContent = `جاري تسجيل الفيديو بجودة عالية (${totalSeconds} ث)...`;
       recorder.start();
-
-      function drawRoundedRect(x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
 
       function renderFrame(now) {
         const elapsed = now - startTime;
-        const cycle = (elapsed % 8000) / 8000;
-        const wave = (Math.sin((elapsed / 3500) * Math.PI * 2) + 1) / 2;
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        const baseHex = purpleColorInput.value || "#8461e5";
-        const pDeep = mixHex(baseHex, 0.45);
-        const pMid = mixHex(baseHex, 1.05);
-        const pLight = mixHex(baseHex, 1.65);
-
-        const pad = 20;
-        const boxX = pad;
-        const boxY = pad;
-        const boxW = canvas.width - pad * 2;
-        const boxH = canvas.height - pad * 2;
-        const bgMode = bgStyleSelect.value;
-        const frameMode = frameStyleSelect.value;
-
-        ctx.save();
-        if (bgMode === "glass") {
-          drawRoundedRect(boxX, boxY, boxW, boxH, 24);
-          ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-          ctx.fill();
-        } else if (bgMode === "dark") {
-          drawRoundedRect(boxX, boxY, boxW, boxH, 24);
-          const bgGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-          bgGrad.addColorStop(0, "rgba(16, 15, 25, 0.94)");
-          bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.88)");
-          ctx.fillStyle = bgGrad;
-          ctx.fill();
-        }
-
-        if (frameMode === "purple") {
-          drawRoundedRect(boxX, boxY, boxW, boxH, 24);
-          ctx.strokeStyle = pLight;
-          ctx.lineWidth = 3;
-          ctx.shadowColor = pMid;
-          ctx.shadowBlur = 14;
-          ctx.stroke();
-        } else if (frameMode === "glass") {
-          drawRoundedRect(boxX, boxY, boxW, boxH, 24);
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-          ctx.lineWidth = 2;
-          ctx.shadowColor = pMid;
-          ctx.shadowBlur = 12;
-          ctx.stroke();
-        } else if (frameMode === "double") {
-          drawRoundedRect(boxX, boxY, boxW, boxH, 24);
-          ctx.strokeStyle = pLight;
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-
-          drawRoundedRect(boxX - 7, boxY - 7, boxW + 14, boxH + 14, 28);
-          ctx.strokeStyle = "rgba(132, 97, 229, 0.45)";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        let pOpacity = 1;
-        let pOffsetX = 0;
-        let pScale = 1;
-
-        if (cycle > 0.38 && cycle <= 0.46) {
-          const t = (cycle - 0.38) / 0.08;
-          pOpacity = 1 - t;
-          pOffsetX = 80 * t;
-          pScale = 1 - 0.08 * t;
-        } else if (cycle > 0.46 && cycle < 0.92) {
-          pOpacity = 0;
-          pOffsetX = -80;
-          pScale = 0.92;
-        } else if (cycle >= 0.92) {
-          const t = (cycle - 0.92) / 0.08;
-          pOpacity = t;
-          pOffsetX = -80 * (1 - t);
-          pScale = 0.92 + 0.08 * t;
-        }
-
-        let wOpacity = 0;
-        let wOffsetX = -80;
-        let wScale = 0.92;
-
-        if (cycle > 0.42 && cycle <= 0.50) {
-          const t = (cycle - 0.42) / 0.08;
-          wOpacity = t;
-          wOffsetX = -80 * (1 - t);
-          wScale = 0.92 + 0.08 * t;
-        } else if (cycle > 0.50 && cycle <= 0.88) {
-          wOpacity = 1;
-          wOffsetX = 0;
-          wScale = 1;
-        } else if (cycle > 0.88 && cycle <= 0.96) {
-          const t = (cycle - 0.88) / 0.08;
-          wOpacity = 1 - t;
-          wOffsetX = 80 * t;
-          wScale = 1 - 0.08 * t;
-        }
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(boxX, boxY, boxW, boxH);
-        ctx.clip();
-
-        ctx.translate(canvas.width / 2, canvas.height / 2);
-        ctx.font = "900 56px Cairo, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        if (pOpacity > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = pOpacity;
-          ctx.translate(pOffsetX, 0);
-          ctx.scale(pScale, pScale);
-          const gradP = ctx.createLinearGradient(-320 + wave * 240, -40, 320 + wave * 240, 40);
-          gradP.addColorStop(0, pDeep);
-          gradP.addColorStop(0.5, pLight);
-          gradP.addColorStop(1, pMid);
-          ctx.fillStyle = gradP;
-          ctx.shadowColor = pMid;
-          ctx.shadowBlur = 16;
-          ctx.fillText(purpleEl.textContent, 0, 0);
-          ctx.restore();
-        }
-
-        if (wOpacity > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = wOpacity;
-          ctx.translate(wOffsetX, 0);
-          ctx.scale(wScale, wScale);
-          const gradW = ctx.createLinearGradient(-320 + wave * 240, -40, 320 + wave * 240, 40);
-          gradW.addColorStop(0, "#cbd5e1");
-          gradW.addColorStop(0.5, "#ffffff");
-          gradW.addColorStop(1, "#e2e8f0");
-          ctx.fillStyle = gradW;
-          ctx.shadowColor = "rgba(255,255,255,0.45)";
-          ctx.shadowBlur = 14;
-          ctx.fillText(whiteEl.textContent, 0, 0);
-          ctx.restore();
-        }
-
-        ctx.restore();
+        drawScene(ctx, canvas.width, canvas.height, elapsed);
 
         if (elapsed < totalMs) {
           requestAnimationFrame(renderFrame);
