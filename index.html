@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو تحويل النص إلى فيديو عالي الجودة - YMS</title>
+  <title>استوديو تحويل النص إلى فيديو صافي - YMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -42,11 +42,11 @@
     .app-card {
       width: 100%;
       max-width: 820px;
-      background: rgba(18, 16, 29, 0.92);
+      background: rgba(18, 16, 29, 0.94);
       border: 1px solid rgba(132, 97, 229, 0.35);
       border-radius: 20px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
     }
 
     .header {
@@ -76,7 +76,7 @@
 
     .preview-box {
       width: 100%;
-      height: 220px;
+      height: 210px;
       border-radius: 16px;
       background-color: #09080f;
       background-image:
@@ -98,29 +98,26 @@
     .stage {
       position: relative;
       width: 100%;
-      max-width: 660px;
-      height: 118px;
+      max-width: 640px;
+      height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-radius: 18px;
-      transition: all 0.25s ease;
+      border-radius: 16px;
+      transition: all 0.2s ease;
     }
 
     .stage.bg-none {
       background: transparent;
-      backdrop-filter: none;
     }
 
     .stage.bg-glass {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(20, 18, 34, 0.55);
     }
 
     .stage.bg-dark {
-      background: linear-gradient(145deg, rgba(16, 15, 25, 0.95) 0%, rgba(44, 28, 78, 0.88) 100%);
+      background: linear-gradient(145deg, rgba(16, 15, 25, 0.96) 0%, rgba(44, 28, 78, 0.9) 100%);
     }
 
     .stage.frame-none {
@@ -129,39 +126,32 @@
     }
 
     .stage.frame-purple {
-      border: 1.5px solid rgba(196, 181, 253, 0.6);
-      box-shadow:
-        0 0 0 1px rgba(132, 97, 229, 0.25),
-        0 10px 28px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(196, 181, 253, 0.7);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
 
     .stage.frame-glass {
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.55),
-        0 0 18px rgba(132, 97, 229, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .stage.frame-double {
-      border: 1.5px solid rgba(196, 181, 253, 0.65);
-      outline: 2px solid rgba(132, 97, 229, 0.28);
+      border: 2px solid rgba(196, 181, 253, 0.75);
+      outline: 2px solid rgba(132, 97, 229, 0.35);
       outline-offset: 4px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
     }
 
     .animated-text {
       position: absolute;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       white-space: nowrap;
       line-height: 1.3;
-      padding: 4px 14px;
+      padding: 4px 12px;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      will-change: transform, opacity, filter, background-position;
+      will-change: transform, opacity, background-position;
     }
 
     .text-purple {
@@ -174,8 +164,6 @@
         var(--purple-deep) 100%
       );
       background-size: 260% 260%;
-      filter: drop-shadow(0 0 14px rgba(132, 97, 229, 0.45))
-              drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
       animation:
         shiftColors 3.5s ease-in-out infinite,
         slidePurple 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -191,8 +179,6 @@
         var(--white-soft) 100%
       );
       background-size: 260% 260%;
-      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.35))
-              drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
       animation:
         shiftColors 3.5s ease-in-out infinite,
         slideWhite 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -211,11 +197,11 @@
       }
       46% {
         opacity: 0;
-        transform: translateX(80px) scale(0.92);
+        transform: translateX(70px) scale(0.94);
       }
       92% {
         opacity: 0;
-        transform: translateX(-80px) scale(0.92);
+        transform: translateX(-70px) scale(0.94);
       }
       100% {
         opacity: 1;
@@ -226,7 +212,7 @@
     @keyframes slideWhite {
       0%, 42% {
         opacity: 0;
-        transform: translateX(-80px) scale(0.92);
+        transform: translateX(-70px) scale(0.94);
       }
       50%, 88% {
         opacity: 1;
@@ -234,7 +220,7 @@
       }
       96%, 100% {
         opacity: 0;
-        transform: translateX(80px) scale(0.92);
+        transform: translateX(70px) scale(0.94);
       }
     }
 
@@ -331,7 +317,7 @@
         font-size: 26px;
       }
       .stage {
-        height: 104px;
+        height: 100px;
       }
     }
   </style>
@@ -339,8 +325,8 @@
 <body>
   <div class="app-card">
     <div class="header">
-      <h1>مُعاينة وتحويل النص المتحرك إلى فيديو عالي الجودة</h1>
-      <span class="badge">دقة مضاعفة 2x • بت ريت عالٍ</span>
+      <h1>مُعاينة وتحويل النص المتحرك إلى فيديو صافي</h1>
+      <span class="badge">بدون تمويه • حواف حادة</span>
     </div>
 
     <div class="preview-box">
@@ -365,7 +351,7 @@
         <label for="bgStyleSelect">خلفية العنصر</label>
         <select id="bgStyleSelect">
           <option value="none">بدون خلفية (شفاف)</option>
-          <option value="glass" selected>زجاجية</option>
+          <option value="glass" selected>شبه شفافة مرتبة</option>
           <option value="dark">داكنة بنفسجية</option>
         </select>
       </div>
@@ -374,9 +360,9 @@
         <label for="frameStyleSelect">شكل الإطار</label>
         <select id="frameStyleSelect">
           <option value="none">بدون إطار</option>
-          <option value="purple" selected>إطار بنفسجي متدرج</option>
-          <option value="glass">إطار زجاجي مضيء</option>
-          <option value="double">إطار مزدوج أنيق</option>
+          <option value="purple" selected>إطار بنفسجي صافي</option>
+          <option value="glass">إطار فضي خفيف</option>
+          <option value="double">إطار مزدوج صافي</option>
         </select>
       </div>
 
@@ -393,7 +379,7 @@
 
     <div class="actions">
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="recordBtn">تصدير فيديو عالي الجودة</button>
+        <button class="btn btn-primary" id="recordBtn">تصدير فيديو صافي الآن</button>
         <button class="btn btn-secondary" id="pngBtn">حفظ لقطة PNG شفافة</button>
         <button class="btn btn-secondary" id="resetBtn">إعادة الضبط</button>
       </div>
@@ -498,7 +484,7 @@
       const pMid = mixHex(baseHex, 1.05);
       const pLight = mixHex(baseHex, 1.65);
 
-      const pad = 28;
+      const pad = 20;
       const boxX = pad;
       const boxY = pad;
       const boxW = width - pad * 2;
@@ -507,42 +493,40 @@
       const frameMode = frameStyleSelect.value;
 
       ctx.save();
+      ctx.shadowBlur = 0;
+
       if (bgMode === "glass") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        ctx.fillStyle = "rgba(20, 18, 34, 0.55)";
         ctx.fill();
       } else if (bgMode === "dark") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
         const bgGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-        bgGrad.addColorStop(0, "rgba(16, 15, 25, 0.95)");
-        bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.89)");
+        bgGrad.addColorStop(0, "rgba(16, 15, 25, 0.96)");
+        bgGrad.addColorStop(1, "rgba(44, 28, 78, 0.90)");
         ctx.fillStyle = bgGrad;
         ctx.fill();
       }
 
       if (frameMode === "purple") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
-        ctx.strokeStyle = pLight;
-        ctx.lineWidth = 4.5;
-        ctx.shadowColor = pMid;
-        ctx.shadowBlur = 18;
-        ctx.stroke();
-      } else if (frameMode === "glass") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
-        ctx.lineWidth = 3;
-        ctx.shadowColor = pMid;
-        ctx.shadowBlur = 16;
-        ctx.stroke();
-      } else if (frameMode === "double") {
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
         ctx.strokeStyle = pLight;
         ctx.lineWidth = 4;
         ctx.stroke();
-
-        drawRoundedRect(ctx, boxX - 10, boxY - 10, boxW + 20, boxH + 20, 42);
-        ctx.strokeStyle = "rgba(132, 97, 229, 0.5)";
+      } else if (frameMode === "glass") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
         ctx.lineWidth = 3;
+        ctx.stroke();
+      } else if (frameMode === "double") {
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        ctx.strokeStyle = pLight;
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, boxX - 8, boxY - 8, boxW + 16, boxH + 16, 34);
+        ctx.strokeStyle = "rgba(132, 97, 229, 0.55)";
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       }
       ctx.restore();
@@ -554,28 +538,28 @@
       if (cycle > 0.38 && cycle <= 0.46) {
         const t = (cycle - 0.38) / 0.08;
         pOpacity = 1 - t;
-        pOffsetX = 120 * t;
-        pScale = 1 - 0.08 * t;
+        pOffsetX = 110 * t;
+        pScale = 1 - 0.06 * t;
       } else if (cycle > 0.46 && cycle < 0.92) {
         pOpacity = 0;
-        pOffsetX = -120;
-        pScale = 0.92;
+        pOffsetX = -110;
+        pScale = 0.94;
       } else if (cycle >= 0.92) {
         const t = (cycle - 0.92) / 0.08;
         pOpacity = t;
-        pOffsetX = -120 * (1 - t);
-        pScale = 0.92 + 0.08 * t;
+        pOffsetX = -110 * (1 - t);
+        pScale = 0.94 + 0.06 * t;
       }
 
       let wOpacity = 0;
-      let wOffsetX = -120;
-      let wScale = 0.92;
+      let wOffsetX = -110;
+      let wScale = 0.94;
 
       if (cycle > 0.42 && cycle <= 0.50) {
         const t = (cycle - 0.42) / 0.08;
         wOpacity = t;
-        wOffsetX = -120 * (1 - t);
-        wScale = 0.92 + 0.08 * t;
+        wOffsetX = -110 * (1 - t);
+        wScale = 0.94 + 0.06 * t;
       } else if (cycle > 0.50 && cycle <= 0.88) {
         wOpacity = 1;
         wOffsetX = 0;
@@ -583,31 +567,30 @@
       } else if (cycle > 0.88 && cycle <= 0.96) {
         const t = (cycle - 0.88) / 0.08;
         wOpacity = 1 - t;
-        wOffsetX = 120 * t;
-        wScale = 1 - 0.08 * t;
+        wOffsetX = 110 * t;
+        wScale = 1 - 0.06 * t;
       }
 
       ctx.save();
-      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 36);
+      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
       ctx.clip();
 
       ctx.translate(width / 2, height / 2);
-      ctx.font = "900 84px Cairo, sans-serif";
+      ctx.font = "900 72px Cairo, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
+      ctx.shadowBlur = 0;
 
       if (pOpacity > 0.01) {
         ctx.save();
         ctx.globalAlpha = pOpacity;
         ctx.translate(pOffsetX, 0);
         ctx.scale(pScale, pScale);
-        const gradP = ctx.createLinearGradient(-480 + wave * 360, -60, 480 + wave * 360, 60);
+        const gradP = ctx.createLinearGradient(-420 + wave * 300, -45, 420 + wave * 300, 45);
         gradP.addColorStop(0, pDeep);
         gradP.addColorStop(0.5, pLight);
         gradP.addColorStop(1, pMid);
         ctx.fillStyle = gradP;
-        ctx.shadowColor = pMid;
-        ctx.shadowBlur = 22;
         ctx.fillText(purpleEl.textContent, 0, 0);
         ctx.restore();
       }
@@ -617,13 +600,11 @@
         ctx.globalAlpha = wOpacity;
         ctx.translate(wOffsetX, 0);
         ctx.scale(wScale, wScale);
-        const gradW = ctx.createLinearGradient(-480 + wave * 360, -60, 480 + wave * 360, 60);
+        const gradW = ctx.createLinearGradient(-420 + wave * 300, -45, 420 + wave * 300, 45);
         gradW.addColorStop(0, "#cbd5e1");
         gradW.addColorStop(0.5, "#ffffff");
         gradW.addColorStop(1, "#e2e8f0");
         ctx.fillStyle = gradW;
-        ctx.shadowColor = "rgba(255,255,255,0.45)";
-        ctx.shadowBlur = 18;
         ctx.fillText(whiteEl.textContent, 0, 0);
         ctx.restore();
       }
@@ -633,21 +614,21 @@
 
     pngBtn.addEventListener("click", () => {
       const canvas = document.createElement("canvas");
-      canvas.width = 1800;
-      canvas.height = 440;
+      canvas.width = 1600;
+      canvas.height = 360;
       const ctx = canvas.getContext("2d", { alpha: true });
       drawScene(ctx, canvas.width, canvas.height, 0);
       const a = document.createElement("a");
       a.href = canvas.toDataURL("image/png");
-      a.download = "yms-overlay-hq.png";
+      a.download = "yms-overlay-sharp.png";
       a.click();
-      statusText.textContent = "تم حفظ لقطة PNG عالية الجودة!";
+      statusText.textContent = "تم حفظ لقطة PNG صافية!";
     });
 
     recordBtn.addEventListener("click", async () => {
       const canvas = document.createElement("canvas");
-      canvas.width = 1800;
-      canvas.height = 440;
+      canvas.width = 1600;
+      canvas.height = 360;
       const ctx = canvas.getContext("2d", { alpha: true });
 
       const stream = canvas.captureStream(60);
@@ -660,7 +641,7 @@
 
       const recorder = new MediaRecorder(stream, {
         mimeType,
-        videoBitsPerSecond: 10000000
+        videoBitsPerSecond: 12000000
       });
       const chunks = [];
 
@@ -673,11 +654,11 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "yms-animated-overlay-hq.webm";
+        a.download = "yms-animated-overlay-sharp.webm";
         a.click();
         URL.revokeObjectURL(url);
         recordBtn.disabled = false;
-        statusText.textContent = "تم تحميل الفيديو بجودة عالية!";
+        statusText.textContent = "تم تحميل الفيديو الصافي بنجاح!";
       };
 
       const totalSeconds = Math.max(4, Math.min(30, Number(durationInput.value) || 8));
@@ -685,7 +666,7 @@
       const startTime = performance.now();
 
       recordBtn.disabled = true;
-      statusText.textContent = `جاري تسجيل الفيديو بجودة عالية (${totalSeconds} ث)...`;
+      statusText.textContent = `جاري تسجيل الفيديو الصافي (${totalSeconds} ث)...`;
       recorder.start();
 
       function renderFrame(now) {
