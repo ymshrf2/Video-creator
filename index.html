@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو تحويل النص إلى فيديو صافي - YMS</title>
+  <title>استوديو إنشاء الفيديوهات الصافية - YMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -41,7 +41,7 @@
 
     .app-card {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       background: rgba(18, 16, 29, 0.94);
       border: 1px solid rgba(132, 97, 229, 0.35);
       border-radius: 20px;
@@ -76,7 +76,7 @@
 
     .preview-box {
       width: 100%;
-      height: 210px;
+      height: 230px;
       border-radius: 16px;
       background-color: #09080f;
       background-image:
@@ -98,8 +98,9 @@
     .stage {
       position: relative;
       width: 100%;
-      max-width: 640px;
-      height: 110px;
+      max-width: 680px;
+      min-height: 124px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -143,15 +144,20 @@
 
     .animated-text {
       position: absolute;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 900;
-      white-space: nowrap;
-      line-height: 1.3;
+      text-align: center;
+      white-space: pre-line;
+      line-height: 1.28;
       padding: 4px 12px;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       will-change: transform, opacity, background-position;
+    }
+
+    .animated-text.empty {
+      display: none;
     }
 
     .text-purple {
@@ -164,9 +170,6 @@
         var(--purple-deep) 100%
       );
       background-size: 260% 260%;
-      animation:
-        shiftColors 3.5s ease-in-out infinite,
-        slidePurple 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
     .text-white {
@@ -179,9 +182,24 @@
         var(--white-soft) 100%
       );
       background-size: 260% 260%;
+    }
+
+    .anim-both-purple {
+      animation:
+        shiftColors 3.5s ease-in-out infinite,
+        slidePurple 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    .anim-both-white {
       animation:
         shiftColors 3.5s ease-in-out infinite,
         slideWhite 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    .anim-single {
+      opacity: 1 !important;
+      transform: translateX(0) scale(1) !important;
+      animation: shiftColors 3.5s ease-in-out infinite;
     }
 
     @keyframes shiftColors {
@@ -226,7 +244,7 @@
 
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -237,13 +255,17 @@
       gap: 6px;
     }
 
+    .field.span-2 {
+      grid-column: span 2;
+    }
+
     .field label {
       font-size: 13px;
       font-weight: 700;
       color: #c4b5fd;
     }
 
-    .field input[type="text"],
+    .field textarea,
     .field input[type="number"],
     .field select {
       background: rgba(11, 10, 19, 0.92);
@@ -254,6 +276,12 @@
       font-family: inherit;
       font-size: 14px;
       outline: none;
+      resize: vertical;
+    }
+
+    .field textarea {
+      min-height: 68px;
+      line-height: 1.45;
     }
 
     .field input[type="color"] {
@@ -312,12 +340,12 @@
       font-weight: 700;
     }
 
-    @media (max-width: 520px) {
-      .animated-text {
-        font-size: 26px;
+    @media (max-width: 640px) {
+      .field.span-2 {
+        grid-column: span 1;
       }
-      .stage {
-        height: 100px;
+      .animated-text {
+        font-size: 24px;
       }
     }
   </style>
@@ -325,26 +353,26 @@
 <body>
   <div class="app-card">
     <div class="header">
-      <h1>مُعاينة وتحويل النص المتحرك إلى فيديو صافي</h1>
-      <span class="badge">بدون تمويه • حواف حادة</span>
+      <h1>استوديو إنشاء الفيديوهات الصافية</h1>
+      <span class="badge">اختياري • متعدد الأسطر • بدون تمويه</span>
     </div>
 
     <div class="preview-box">
       <div class="stage bg-glass frame-purple" id="stageEl">
-        <div class="animated-text text-purple" id="purpleEl">رابط الدعم بالبايو</div>
-        <div class="animated-text text-white" id="whiteEl">سوّ فولو لاهنت</div>
+        <div class="animated-text text-purple" id="purpleEl"></div>
+        <div class="animated-text text-white" id="whiteEl"></div>
       </div>
     </div>
 
     <div class="controls">
-      <div class="field">
-        <label for="purpleTextInput">النص البنفسجي</label>
-        <input type="text" id="purpleTextInput" value="رابط الدعم بالبايو" />
+      <div class="field span-2">
+        <label for="purpleTextInput">النص الأول — بنفسجي متدرج (اختياري، يدعم عدة أسطر)</label>
+        <textarea id="purpleTextInput" placeholder="اكتب النص الأول هنا أو اتركه فارغاً..."></textarea>
       </div>
 
-      <div class="field">
-        <label for="whiteTextInput">النص الأبيض</label>
-        <input type="text" id="whiteTextInput" value="سوّ فولو لاهنت" />
+      <div class="field span-2">
+        <label for="whiteTextInput">النص الثاني — أبيض/فضي متدرج (اختياري، يدعم عدة أسطر)</label>
+        <textarea id="whiteTextInput" placeholder="اكتب النص الثاني هنا أو اتركه فارغاً..."></textarea>
       </div>
 
       <div class="field">
@@ -381,7 +409,7 @@
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" id="recordBtn">تصدير فيديو صافي الآن</button>
         <button class="btn btn-secondary" id="pngBtn">حفظ لقطة PNG شفافة</button>
-        <button class="btn btn-secondary" id="resetBtn">إعادة الضبط</button>
+        <button class="btn btn-secondary" id="clearBtn">تفريغ النصوص</button>
       </div>
       <div class="status" id="statusText">جاهز للمعاينة والتصدير</div>
     </div>
@@ -399,7 +427,7 @@
     const durationInput = document.getElementById("durationInput");
     const recordBtn = document.getElementById("recordBtn");
     const pngBtn = document.getElementById("pngBtn");
-    const resetBtn = document.getElementById("resetBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const statusText = document.getElementById("statusText");
 
     function hexToRgb(hex) {
@@ -434,14 +462,33 @@
       stageEl.classList.add(`bg-${bgStyleSelect.value}`, `frame-${frameStyleSelect.value}`);
     }
 
-    purpleTextInput.addEventListener("input", () => {
-      purpleEl.textContent = purpleTextInput.value.trim() || "رابط الدعم بالبايو";
-    });
+    function syncTexts() {
+      const pVal = purpleTextInput.value;
+      const wVal = whiteTextInput.value;
+      const hasP = pVal.trim().length > 0;
+      const hasW = wVal.trim().length > 0;
 
-    whiteTextInput.addEventListener("input", () => {
-      whiteEl.textContent = whiteTextInput.value.trim() || "سوّ فولو لاهنت";
-    });
+      purpleEl.textContent = hasP ? pVal : "";
+      whiteEl.textContent = hasW ? wVal : "";
 
+      purpleEl.classList.toggle("empty", !hasP);
+      whiteEl.classList.toggle("empty", !hasW);
+
+      purpleEl.classList.remove("anim-both-purple", "anim-single");
+      whiteEl.classList.remove("anim-both-white", "anim-single");
+
+      if (hasP && hasW) {
+        purpleEl.classList.add("anim-both-purple");
+        whiteEl.classList.add("anim-both-white");
+      } else if (hasP) {
+        purpleEl.classList.add("anim-single");
+      } else if (hasW) {
+        whiteEl.classList.add("anim-single");
+      }
+    }
+
+    purpleTextInput.addEventListener("input", syncTexts);
+    whiteTextInput.addEventListener("input", syncTexts);
     bgStyleSelect.addEventListener("change", applyStageAppearance);
     frameStyleSelect.addEventListener("change", applyStageAppearance);
 
@@ -449,18 +496,11 @@
       applyPurpleHex(purpleColorInput.value);
     });
 
-    resetBtn.addEventListener("click", () => {
-      purpleTextInput.value = "رابط الدعم بالبايو";
-      whiteTextInput.value = "سوّ فولو لاهنت";
-      bgStyleSelect.value = "glass";
-      frameStyleSelect.value = "purple";
-      purpleColorInput.value = "#8461e5";
-      durationInput.value = "8";
-      purpleEl.textContent = "رابط الدعم بالبايو";
-      whiteEl.textContent = "سوّ فولو لاهنت";
-      applyPurpleHex("#8461e5");
-      applyStageAppearance();
-      statusText.textContent = "تمت إعادة الضبط";
+    clearBtn.addEventListener("click", () => {
+      purpleTextInput.value = "";
+      whiteTextInput.value = "";
+      syncTexts();
+      statusText.textContent = "تم تفريغ النصوص";
     });
 
     function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -471,6 +511,17 @@
       ctx.arcTo(x, y + h, x, y, r);
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
+    }
+
+    function drawMultilineBlock(ctx, text, centerX, centerY, lineHeight, fillStyle) {
+      const lines = text.split("\n");
+      const totalHeight = lines.length * lineHeight;
+      const startY = centerY - totalHeight / 2 + lineHeight / 2;
+
+      ctx.fillStyle = fillStyle;
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, centerX, startY + idx * lineHeight);
+      });
     }
 
     function drawScene(ctx, width, height, elapsedMs) {
@@ -484,7 +535,7 @@
       const pMid = mixHex(baseHex, 1.05);
       const pLight = mixHex(baseHex, 1.65);
 
-      const pad = 20;
+      const pad = 22;
       const boxX = pad;
       const boxY = pad;
       const boxW = width - pad * 2;
@@ -531,44 +582,57 @@
       }
       ctx.restore();
 
+      const pText = purpleTextInput.value;
+      const wText = whiteTextInput.value;
+      const hasP = pText.trim().length > 0;
+      const hasW = wText.trim().length > 0;
+
+      if (!hasP && !hasW) return;
+
       let pOpacity = 1;
       let pOffsetX = 0;
       let pScale = 1;
 
-      if (cycle > 0.38 && cycle <= 0.46) {
-        const t = (cycle - 0.38) / 0.08;
-        pOpacity = 1 - t;
-        pOffsetX = 110 * t;
-        pScale = 1 - 0.06 * t;
-      } else if (cycle > 0.46 && cycle < 0.92) {
-        pOpacity = 0;
-        pOffsetX = -110;
-        pScale = 0.94;
-      } else if (cycle >= 0.92) {
-        const t = (cycle - 0.92) / 0.08;
-        pOpacity = t;
-        pOffsetX = -110 * (1 - t);
-        pScale = 0.94 + 0.06 * t;
-      }
+      let wOpacity = 1;
+      let wOffsetX = 0;
+      let wScale = 1;
 
-      let wOpacity = 0;
-      let wOffsetX = -110;
-      let wScale = 0.94;
+      if (hasP && hasW) {
+        if (cycle > 0.38 && cycle <= 0.46) {
+          const t = (cycle - 0.38) / 0.08;
+          pOpacity = 1 - t;
+          pOffsetX = 110 * t;
+          pScale = 1 - 0.06 * t;
+        } else if (cycle > 0.46 && cycle < 0.92) {
+          pOpacity = 0;
+          pOffsetX = -110;
+          pScale = 0.94;
+        } else if (cycle >= 0.92) {
+          const t = (cycle - 0.92) / 0.08;
+          pOpacity = t;
+          pOffsetX = -110 * (1 - t);
+          pScale = 0.94 + 0.06 * t;
+        }
 
-      if (cycle > 0.42 && cycle <= 0.50) {
-        const t = (cycle - 0.42) / 0.08;
-        wOpacity = t;
-        wOffsetX = -110 * (1 - t);
-        wScale = 0.94 + 0.06 * t;
-      } else if (cycle > 0.50 && cycle <= 0.88) {
-        wOpacity = 1;
-        wOffsetX = 0;
-        wScale = 1;
-      } else if (cycle > 0.88 && cycle <= 0.96) {
-        const t = (cycle - 0.88) / 0.08;
-        wOpacity = 1 - t;
-        wOffsetX = 110 * t;
-        wScale = 1 - 0.06 * t;
+        wOpacity = 0;
+        wOffsetX = -110;
+        wScale = 0.94;
+
+        if (cycle > 0.42 && cycle <= 0.50) {
+          const t = (cycle - 0.42) / 0.08;
+          wOpacity = t;
+          wOffsetX = -110 * (1 - t);
+          wScale = 0.94 + 0.06 * t;
+        } else if (cycle > 0.50 && cycle <= 0.88) {
+          wOpacity = 1;
+          wOffsetX = 0;
+          wScale = 1;
+        } else if (cycle > 0.88 && cycle <= 0.96) {
+          const t = (cycle - 0.88) / 0.08;
+          wOpacity = 1 - t;
+          wOffsetX = 110 * t;
+          wScale = 1 - 0.06 * t;
+        }
       }
 
       ctx.save();
@@ -576,36 +640,35 @@
       ctx.clip();
 
       ctx.translate(width / 2, height / 2);
-      ctx.font = "900 72px Cairo, sans-serif";
+      ctx.font = "900 56px Cairo, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.shadowBlur = 0;
+      const lineHeight = 68;
 
-      if (pOpacity > 0.01) {
+      if (hasP && pOpacity > 0.01) {
         ctx.save();
         ctx.globalAlpha = pOpacity;
         ctx.translate(pOffsetX, 0);
         ctx.scale(pScale, pScale);
-        const gradP = ctx.createLinearGradient(-420 + wave * 300, -45, 420 + wave * 300, 45);
+        const gradP = ctx.createLinearGradient(-420 + wave * 300, -50, 420 + wave * 300, 50);
         gradP.addColorStop(0, pDeep);
         gradP.addColorStop(0.5, pLight);
         gradP.addColorStop(1, pMid);
-        ctx.fillStyle = gradP;
-        ctx.fillText(purpleEl.textContent, 0, 0);
+        drawMultilineBlock(ctx, pText, 0, 0, lineHeight, gradP);
         ctx.restore();
       }
 
-      if (wOpacity > 0.01) {
+      if (hasW && wOpacity > 0.01) {
         ctx.save();
         ctx.globalAlpha = wOpacity;
         ctx.translate(wOffsetX, 0);
         ctx.scale(wScale, wScale);
-        const gradW = ctx.createLinearGradient(-420 + wave * 300, -45, 420 + wave * 300, 45);
+        const gradW = ctx.createLinearGradient(-420 + wave * 300, -50, 420 + wave * 300, 50);
         gradW.addColorStop(0, "#cbd5e1");
         gradW.addColorStop(0.5, "#ffffff");
         gradW.addColorStop(1, "#e2e8f0");
-        ctx.fillStyle = gradW;
-        ctx.fillText(whiteEl.textContent, 0, 0);
+        drawMultilineBlock(ctx, wText, 0, 0, lineHeight, gradW);
         ctx.restore();
       }
 
@@ -615,7 +678,7 @@
     pngBtn.addEventListener("click", () => {
       const canvas = document.createElement("canvas");
       canvas.width = 1600;
-      canvas.height = 360;
+      canvas.height = 420;
       const ctx = canvas.getContext("2d", { alpha: true });
       drawScene(ctx, canvas.width, canvas.height, 0);
       const a = document.createElement("a");
@@ -628,7 +691,7 @@
     recordBtn.addEventListener("click", async () => {
       const canvas = document.createElement("canvas");
       canvas.width = 1600;
-      canvas.height = 360;
+      canvas.height = 420;
       const ctx = canvas.getContext("2d", { alpha: true });
 
       const stream = canvas.captureStream(60);
@@ -685,6 +748,7 @@
 
     applyPurpleHex("#8461e5");
     applyStageAppearance();
+    syncTexts();
   </script>
 </body>
 </html>
